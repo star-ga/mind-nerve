@@ -1945,3 +1945,10 @@ If the best candidate signal gives N below 0.5 on the held-out set, the determin
 Study bounded adaptive computation routing using measured queue load, uncertainty and latency budgets; deterministic tie-break, cancellation and replay. Compare fixed and adaptive routing on public fixtures, with fairness and starvation checks.
 
 Based on recent research (verify claims, revision and artifact rights before reproduction). BACKLOG/NOT_RUN; existing priorities and owner gates unchanged. No implementation, training, deployment or spend authorized.
+
+
+## Deferred neural integrity and adaptation (2026-11-29)
+
+Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue/route/device behavior, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
+
+BACKLOG/NOT_RUN; documentation only, existing gates unchanged. No implementation, training, spending or deployment authorized.

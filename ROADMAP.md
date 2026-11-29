@@ -1952,3 +1952,10 @@ Based on recent research (verify claims, revision and artifact rights before rep
 Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue/route/device behavior, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
 
 BACKLOG/NOT_RUN; documentation only, existing gates unchanged. No implementation, training, spending or deployment authorized.
+
+
+## Research integration ownership — reuse before implementation (2026-11-29)
+
+Own standalone intent preselection and routing scores. Reuse existing deterministic routing interface, health metadata and replay fixtures. Host owns execution authorization and resource scheduling; no general orchestrator, model editor or private dependency.
+
+Inventory existing APIs and reuse qualified contracts before implementation; no parallel subsystem. BACKLOG/NOT_RUN; existing gates and priorities unchanged.

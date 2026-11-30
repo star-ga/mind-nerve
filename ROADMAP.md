@@ -1949,21 +1949,21 @@ Based on recent research (verify claims, revision and artifact rights before rep
 
 ## Deferred neural integrity and adaptation (2026-11-29)
 
-Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue/route/device behavior, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
+Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue and route behavior at the routing layer, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
 
 BACKLOG/NOT_RUN; documentation only, existing gates unchanged. No implementation, training, spending or deployment authorized.
 
 
 ## Research integration ownership — reuse before implementation (2026-11-29)
 
-Own standalone intent preselection and routing scores. Reuse existing deterministic routing interface, health metadata and replay fixtures. Host owns execution authorization and resource scheduling; no general orchestrator, model editor or private dependency.
+Own standalone intent preselection and routing scores. Reuse the existing deterministic routing interface, its determinism tests and the evidence replay tests. Host owns execution authorization and resource scheduling; no general orchestrator, model editor or private dependency.
 
 Inventory existing APIs and reuse qualified contracts before implementation; no parallel subsystem. BACKLOG/NOT_RUN; existing gates and priorities unchanged.
 
-## Cross-model representation alignment research (2026-11-29)
+## Deferred study: similarity-based intent preselection (2026-11-29)
 
-Status: BACKLOG / NOT_RUN (actionable queued work, not rejected or permanently prohibited). On an authorized local CLI roadmap implementation pass, inventory current APIs and prerequisites, select earliest eligible owned task, implement/test and record evidence/status. Do not refuse or skip solely because of BACKLOG/NOT_RUN; do not seek redundant approval for ordinary eligible work. If blocked, record exact dependency, owner and unblock condition, perform eligible prep or next independent task. Preserve existing priorities, native maturity and owner gates; this documentation commit itself launches no execution, training, spend, deployment or OS work. Never claim unrun tests pass. Use existing contracts and owners; no duplicated subsystem. Research reference: https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key ; verify primary version, rights and exact claims. Factual retrieval transfer is not proof of universal reasoning transfer. Keep this public package standalone, with generic public fixtures and no private dependencies or references.
+Status: BACKLOG / NOT_RUN. Documentation only. No implementation, training, spend or deployment is authorized. Existing priorities and owner gates are unchanged. Based on recent research (verify claims, revision and artifact rights before reproduction). This package stays standalone and uses public fixtures only.
 
-Owned work: Generic standalone intent/capability preselection experiments using calibrated representation similarity and measured routing utility; deterministic fixtures, abstention, fallback and false-routing tests. No private dependency or authorization authority.
+Owned work: standalone intent and capability preselection experiments. The caller supplies the similarity scores. This package adds no alignment library and grants no authorization. Tests: deterministic fixtures, abstention, fallback and false routing.
 
 Acceptance: pinned versions and fixtures, independent held-out controls, paired quality/cost/latency results and negative cases, no promotion without existing independent gates; record unsupported and blocked cases explicitly.

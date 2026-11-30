@@ -1967,3 +1967,10 @@ Status: BACKLOG / NOT_RUN. Documentation only. No implementation, training, spen
 Owned work: standalone intent and capability preselection experiments. The caller supplies the similarity scores. This package adds no alignment library and grants no authorization. Tests: deterministic fixtures, abstention, fallback and false routing.
 
 Acceptance: pinned versions and fixtures, independent held-out controls, paired quality/cost/latency results and negative cases, no promotion without existing independent gates; record unsupported and blocked cases explicitly.
+
+
+## Formal verification research delta (2026-11-30)
+
+Status: PROPOSED / NOT_RUN. Existing priorities and acceptance gates prevail.
+
+Proposed generic research: deterministic transport and replay of content-addressed verification tasks and receipts over existing interfaces. Bind job identity, dependency digests, checker version, scope and authorization; enforce idempotence, cancellation and bounded retries. Test partitions, crash recovery, tampering and stale receipts; measure overhead. Worker consensus is not proof.

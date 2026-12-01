@@ -1974,12 +1974,9 @@ Status: BACKLOG / NOT_RUN. Existing priorities and acceptance gates prevail.
 
 Proposed generic research: deterministic transport and replay of content-addressed verification tasks and receipts over existing interfaces. Bind job identity, dependency digests, checker version, scope and authorization; enforce idempotence, cancellation and bounded retries. Test partitions, crash recovery, tampering and stale receipts; measure overhead. Worker consensus is not proof.
 
-
-Local CLI execution: BACKLOG / NOT_RUN is actionable queued work, not a prohibition. On the next authorized implementation pass, inventory existing code, implement, run, test, debug, verify and commit eligible owned items in dependency order, including previous roadmap entries. Research requires actual investigations/experiments, not another plan. Record exact blockers and continue other eligible work. Explicit owner, security, budget, release and acceptance gates remain binding.
-
 ## Verified native computation and research quality (2026-11-30)
 
-Status: BACKLOG / NOT_RUN — actionable queued work. On an authorized local CLI roadmap pass, inspect HEAD, implement/test earliest eligible owned tasks, record evidence and commit; NOT_RUN alone never blocks work. Record exact prerequisites and continue eligible independent tasks. Existing priorities, rights, budget and owner gates prevail. No implementation or training launched by this documentation update.
+Status: BACKLOG / NOT_RUN. Existing priorities, rights, budget and owner gates prevail. No implementation or training launched by this documentation update.
 
 Owned work: Generic standalone capability scoring with held-out calibration, uncertainty, abstention and fallback; no private integrations.
 

@@ -2,8 +2,8 @@
 
 **Status: DORMANT. These 13 files (~6,600 lines) have never compiled under
 any shipping mindc** — not the CI-pinned v0.4.4, not the current 0.10.2.
-Quarantined 2026-08-10 (CI-mirror audit, finding D2). The operator direction
-is "mind-nerve goes full pure MIND": these files are the port backlog, not
+Quarantined 2026-08-10 (CI-mirror audit). The direction
+is that mind-nerve moves fully to pure MIND: these files are the port backlog, not
 dead code. They were moved here so that no walk of `src/` can silently
 report them as part of the compilable surface.
 
@@ -14,7 +14,7 @@ The CI-gated, numerically pinned production MIND surface is `mind/`
 ## Why a wholesale port is NOT a mechanical find-and-replace
 
 The tree was written against a Rust-flavoured MIND dialect that was designed
-but never shipped, plus a host runtime (`mind-runtime` `crate::std::time` /
+but never shipped, plus a host runtime (`crate::std::time` /
 `crate::std::cell` / stdin-stdout byte-slice externs) that also never
 shipped. Constructs with no 0.10.2 equivalent:
 
@@ -97,8 +97,7 @@ wired into `tests/mindc_gate.sh` with exact-count assertions.
 All 13 files are ported and gated (legs 3-15 of `tests/mindc_gate.sh`, all
 green under mindc 0.10.2). This tree remains the pre-port archive.
 
-Compiler/harness findings filed during the port (repros under
-/home/n/mind-flow/target/repro-0.10.2/):
+Compiler/harness findings filed during the port:
 
 - **r9** (`r9_test_assert_deferred.mind`): `mindc test` evaluates `assert`
   conditions lazily — a condition reading state mutated later in the same

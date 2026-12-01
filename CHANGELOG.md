@@ -122,7 +122,7 @@ release:
 - **`ROADMAP.md`**: reconciled the p95 ≤ 30 ms "target" vs "CLOSED"
   inconsistency. Native-encoder-as-default IS shipped and closed. What
   remains open: the routing/score step wins deterministically and is the
-  headline (2.6× faster than PyTorch, mean/QPS; ~3.9× at p95, U1
+  headline (2.6× faster than PyTorch, mean/QPS; ~3.9× at p95, i7-5930K
   bare-metal — scoped to the routing step, never implied end-to-end),
   while end-to-end/tail latency is encode-dominated and still being
   optimized, gated on repairing mindc 0.10.2's broken cdylib/`--emit-mlir`
@@ -220,7 +220,7 @@ mypy/ruff/bandit clean + 484 tests; TypeScript installer 372 tests.
 The score path runs the deterministic `__mind_blas_gemv_q16_mt` (MT Q16.16
 gemv + persistent thread pool). Retired the now-dead score-path symbols
 from `mind/runtime/blas_shims_i64.c` (nm caller-free proof; encode-path
-matmul/qkt/attnv kept). Measured on U1 (i7-5930K, 12 threads): score
+matmul/qkt/attnv kept). Measured on an i7-5930K (12 threads): score
 **p50 ≈0.58 ms / p95 ≈0.9 ms** on the 11,922-route catalog. On a fair
 equal-thread-count comparison (both sides on all 12 hardware threads) it
 beats numpy+OpenBLAS at p50 (≥1.4×) and is ~10× lower at the p95 tail;
@@ -267,7 +267,7 @@ Known limitations: it can only emit placeholder embeddings today, so native
 The score path runs the deterministic `__mind_blas_gemv_q16_mt` (MT Q16.16 gemv
 + persistent thread pool). Retired the now-dead score-path symbols from
 `mind/runtime/blas_shims_i64.c` (nm caller-free proof; encode-path matmul/qkt/attnv
-kept). Measured on U1: score p95 **≈1.1 ms** on the 11,922-route catalog (2× under
+kept). Measured on an i7-5930K (12 threads): score p95 **≈1.1 ms** on the 11,922-route catalog (2× under
 the 2 ms budget); on a fair equal-thread comparison it beats numpy+OpenBLAS at p50
 (≥1.4×) and is far lower at the p95 tail (see `[0.3.0]` / `docs/benchmarks.md` for
 the corrected fair-comparison numbers), deterministic + cross-substrate byte-identical.

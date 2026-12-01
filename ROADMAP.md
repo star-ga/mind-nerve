@@ -1,6 +1,6 @@
 # Roadmap
 
-> Naming (2026-11-10): the MIND-Law extensions E1–E6 were numbered I10–I15 (E*n* is the former I(*n*+9)); the code and wire ids stay 10 to 15. 512 defines seven canonical conditions. I1–I9 are MIND-Law's implementation of them. Extensions are MIND-Law's own and are not part of 512.
+> Naming (2026-11-10): the MIND-Law extensions E1–E6 were numbered I10–I15 (E*n* is the former I(*n*+9)); the code and wire ids stay 10 to 15. 512 defines seven canonical conditions. I1–I9 are MIND-Law's implementation of them. The extensions belong to MIND-Law and are not part of 512.
 
 Phased delivery plan. Dates are revised as the work they depend on lands or slips.
 
@@ -29,7 +29,7 @@ shipped.
    *why*, not just *what*. The auditor wants the reason for the route, not the
    route. Small, additive field on the existing attestation envelope; no wire
    break.
-6. **Compile speed never regresses.** mind-runtime frontend compile times
+6. **Compile speed never regresses.** MIND runtime frontend compile times
    stay within the published envelope; module-level gating only.
 
 ## Hard prerequisites — status (revised 2026-05-16)
@@ -175,7 +175,7 @@ identity matching) deferred until first user-visible need.
 | Task | Blocker | mindc milestone | Status |
 |---|---|---|---|
 | Cross-arch bit-identity (x86-CPU vs ARM-CPU) | `pub fn` → C symbol export so the native MIND inference kernel is callable as a `cdylib` | **0.2.6** — `pub fn`-to-C, `[exports]`, `--profile` flag | **mindc-side SHIPPED** (RFC 0002 D2–D5 in `0a408e3`, `_v1` ABI lock in `de6cf18`, RFC 0003 cdylib seam); the **vector-path gate was closed upstream in mind v0.6.4** (2026-05-19, byte-identical to the Track A scalar oracle). **Task #57 CLOSED AS DESCOPED (2026-08-15):** it originally tracked an x86-CPU-vs-CUDA bit-identity leg — the harness carried a `CUDA_DEFERRED_TO_V0_4_1` sentinel because no CUDA emit path for the Q16.16 kernels existed. The product decision is that the open-source release ships x86_64/ARM64 CPU only; a GPU tier (CUDA/WebGPU) is reserved for a potential private/enterprise offering rather than this repo, the sentinel scaffolding is removed, and the shipped CPU pair already carries the byte-identity proof. |
-| p95 ≤ 30 ms on 4-core CPU | Native `cdylib` emit so the PyTorch-encode preprocessing cost can be replaced by a Q16.16 native kernel | **0.3.0** — `--lib` cdylib, AOT codegen, MIC profile-locked headers | **PARTIALLY CLOSED (revised 2026-08-19 — reconciles the prior 2026-08-10 "CLOSED" note against the target this row names).** What shipped and IS closed: the Q16.16 native encoder is bundled in the published wheel (`libmind_nerve_encoder.so` + `encoder_weights.q16.bin`, since 2026-05-19) and `MIND_NERVE_BACKEND=native` is the **default** routing path with PyTorch fallback (see CHANGELOG v0.3.0b7 "thesis-pure encode path" and the `_native` runtime). What is still open: the *routing/score step* wins deterministically and is the headline (2.6× faster than PyTorch, mean/QPS; ~3.9× at p95 — U1 bare-metal, `docs/benchmarks.md`), but **end-to-end/tail latency is encode-dominated**, microarch- and weight-dependent — the ≤ 30 ms figure is met at median on modern x86 but is a Phase-2 *target*, not a hard end-to-end number stable enough to publish as an achieved headline. The identified fix — wire the encode GEMM to the existing byte-identical `__mind_blas_matmul_mm_q16_mt_v` intrinsic, the same MT GEMM the score path already uses to win — is blocked only on repairing mindc 0.10.2's broken cdylib/`--emit-mlir` rebuild; it is the next release's headline, not this one's. Task #59 is done for "native encoder is the shipped default"; the tail-latency optimization sub-item stays open. |
+| p95 ≤ 30 ms on 4-core CPU | Native `cdylib` emit so the PyTorch-encode preprocessing cost can be replaced by a Q16.16 native kernel | **0.3.0** — `--lib` cdylib, AOT codegen, MIC profile-locked headers | **PARTIALLY CLOSED (revised 2026-08-19 — reconciles the prior 2026-08-10 "CLOSED" note against the target this row names).** What shipped and IS closed: the Q16.16 native encoder is bundled in the published wheel (`libmind_nerve_encoder.so` + `encoder_weights.q16.bin`, since 2026-05-19) and `MIND_NERVE_BACKEND=native` is the **default** routing path with PyTorch fallback (see CHANGELOG v0.3.0b7 "thesis-pure encode path" and the `_native` runtime). What is still open: the *routing/score step* wins deterministically and is the headline (2.6× faster than PyTorch, mean/QPS; ~3.9× at p95 — i7-5930K bare-metal, `docs/benchmarks.md`), but **end-to-end/tail latency is encode-dominated**, microarch- and weight-dependent — the ≤ 30 ms figure is met at median on modern x86 but is a Phase-2 *target*, not a hard end-to-end number stable enough to publish as an achieved headline. The identified fix — wire the encode GEMM to the existing byte-identical `__mind_blas_matmul_mm_q16_mt_v` intrinsic, the same MT GEMM the score path already uses to win — is blocked only on repairing mindc 0.10.2's broken cdylib/`--emit-mlir` rebuild; it is the next release's headline, not this one's. Task #59 is done for "native encoder is the shipped default"; the tail-latency optimization sub-item stays open. |
 
 Task #57 is closed as descoped (2026-08-15): mind-nerve ships x86_64/ARM64
 CPU backends only, so the OSS CUDA leg it tracked will not be built
@@ -204,7 +204,7 @@ byte-identity with different epistemic status:
 - **CUDA lowering** makes byte-identity *a result you verify* — per vendor,
   per toolchain version, per driver. It also reintroduces exactly the
   proprietary-toolchain dependency the LLVM-independence track exists to
-  shed. Today's only GPU evidence in `~/mind` is a single f64 workload
+  shed. Today's only GPU evidence in the `mind` compiler repository is a single f64 workload
   verified against CUDA `sm_86`, explicitly documented as a one-off
   demonstration and **not** CI-gated (`docs/determinism.md:101`); RFC 0015's
   conformance table records `x86 ↔ CUDA — no test`. That is the shape a
@@ -219,7 +219,7 @@ Consequences for whoever builds it:
 
 1. The Q16.16 router kernels (`mind/kernels/` — wordpiece tokenizer,
    `matmul_q16`, `layernorm_q16`) are the port targets. They are CPU kernels
-   today; a GPU emitter for them does not exist in this repo or in `~/mind`
+   today; a GPU emitter for them does not exist in this repo or in the `mind` compiler
    (the MLIR GPU path is `#[cfg(feature = "mlir-gpu")]` and its single test
    asserts *fallback*, not identity).
 2. Correctness is gated the same way the CPU pair is: the GPU result must be
@@ -231,7 +231,7 @@ Consequences for whoever builds it:
    separate gate (one-sided criterion, worth-it decision, top-K agreement
    reported alongside any speedup).
 
-Cross-reference: `~/mind` `docs/determinism.md` (§ CUDA one-off demonstration,
+Cross-reference: the `mind` compiler repository's `docs/determinism.md` (§ CUDA one-off demonstration,
 § commercial-runtime substrates) and RFC 0015's conformance table. If either
 side of that pair changes, both must change together — a divergence between
 this constraint and the compiler's determinism doc is itself a defect.
@@ -240,7 +240,7 @@ this constraint and the compiler's determinism doc is itself a defect.
 
 **Exit criteria**:
 
-- All 18 mind-runtime backends pass cross-arch bit-identity tests
+- All 18 runtime backends pass cross-arch bit-identity tests
 - Native-MIND training pipeline; reproducibility on identical
   (corpus, config, seed) tuples
 - codex, gemini, vibe shims merged
@@ -371,13 +371,13 @@ Q16.16 in flight, INT8 weights, cross-arch bit-identity, 30 ms p95).
    (see above). Gate: overlay-off must be byte-identical to today; an overlay
    rule may only *narrow* the learned top-K, never inject a route the model
    scored below threshold, so the learned table stays the source of ranking
-   truth. (Prior-art shape: a declarative policy file with per-rule rationale,
-   observed 2026-07-04 — adopted as an overlay, not a routing engine.)
+   truth. Based on recent research (verify claims, revision and artifact rights before reproduction). Shape adopted: a declarative policy file with per-rule rationale,
+   as an overlay, not a routing engine.
 
 #### Deterministic int8 routing tier (deferred — gated on mind's `gemv_i8`)
 
-**Decision 2026-08-19 (Fable-measured): Q16.16 stays the default router; int8 is a
-future edge/batch tier, landed when the mind compiler matures.** Measured on U1:
+**Decision 2026-08-19 (measured): Q16.16 stays the default router; int8 is a
+future edge/batch tier, landed when the mind compiler matures.** Measured on an i7-5930K (12 threads, bare metal):
 the Q16.16 MT-gemv score path is p95 ≈0.9 ms (2× under the 2 ms budget) and, on a
 fair equal-thread-count comparison, beats numpy+OpenBLAS at p50 and is far lower at
 the p95 tail (see `docs/benchmarks.md`) — already best-in-world for a *deterministic*
@@ -391,7 +391,7 @@ Why deferred, not dropped: the memory lever is real (int8 catalog ≈ 4.6 MB vs 
 slower than the live path — the win needs a **SIMD int8 gemv**. mind already has
 the int8 SIMD emitter (`emit_i8_microkernel_vnni` / VPDPBUSD / vpmaddwd, used by
 `det.igemm`); the delta is a `__mind_blas_gemv_i8` tier applying it to the matvec
-shape (owner: mind-blas / mind-det-gemm), plus a catalog-v3 int8 format. **Gate:
+shape (component: mind-blas / mind-det-gemm), plus a catalog-v3 int8 format. **Gate:
 lands only when that intrinsic ships in the mind compiler, byte-identity-canary'd,
 and the two-stage rescore is proven exact.** Value: edge/memory-constrained
 deployment (8× smaller resident catalog) and batch/high-QPS routing (where int8
@@ -415,9 +415,9 @@ benefit — Q16.16 remains default there.
 **Ownership correction (2026-06-03):** the federated trust-rating *system*
 — node federation, consent/governance, DRD-derived scoring, Ed25519
 signing, Q16.16 aggregation, evidence-chained collective evolution — is an
-**OS-level concern and lives in naestro** (`ROADMAP.md` R19), next to the
-existing `AI Agent Governance` module. See naestro for the full three-leg
-design. Putting reputation scoring + badge tiers inside a skill-router was
+**OS-level concern and lives in naestro**, next to the
+existing agent-governance module. See naestro's roadmap for the full three-leg
+design.
 too much product in a router.
 
 **What mind-nerve keeps is the thin consumer slice: rating-as-routing-input.**
@@ -432,7 +432,7 @@ Boundary (three layers):
 | Concern | Home |
 |---------|------|
 | Federation transport (vclock, conflict log, propose/approve) | **mind-mem v4 (Group D)** — generic primitive |
-| Node federation + consent + governance + DRD scoring + badge tiers + Ed25519 + Q16.16 aggregation + collective-evolution gate | **naestro** (R19) — OS-level |
+| Node federation + consent + governance + DRD scoring + badge tiers + Ed25519 + Q16.16 aggregation + collective-evolution gate | **naestro** |
 | Rating consumed as a routing signal (tier-preference, tie-break) | **mind-nerve** — this slice |
 | Trust-score dashboards / badge distributions / swarm-health views | observability (read/telemetry, on top) |
 
@@ -452,41 +452,39 @@ on top.
 Layer note (per-node vs cross-node cost): the federation/rating work is the
 *cross-node* half (signed deltas, not re-shipped context). The *per-node*
 prefill-explosion half (O(b^d × T), KV-cache eviction) is answered
-structurally by **rfn-mind** — no KV cache by construction, deterministic
+structurally by a separate deterministic-state runtime — no KV cache by construction, deterministic
 carried state via explicit memory slots — not by mind-nerve. Different layer;
-mind-nerve neither owns nor needs it. Claim scoped to "rfn-mind removes the
-KV-cache problem by construction" (rfn-mind empirical Stages A–E unstarted).
-Note: rfn-mind is the roadmap target, not the live substrate — naestro runs
+mind-nerve neither owns nor needs it. Claim scoped to "that runtime removes the
+KV-cache problem by construction" (its empirical Stages A–E are unstarted).
+Note: that runtime is the roadmap target, not the live substrate — naestro runs
 frontier models today, so the per-node prefill cost is mitigated at the ops/
 routing layer for now. The rating signal mind-nerve consumes is substrate-agnostic
-and does not depend on rfn-mind being live.
+and does not depend on that runtime being live.
 
 Sequencing: builds on the existing Phase 3 federated-routing spec
 (`spec/federated_routing.md`), gated behind Phase 2 + the typed-edges
 composition layer. The CLI surfaces the rating signal in routing; the
 federation/scoring it consumes is built in naestro.
 
-**Open decisions — defer to roadmap review (do not bank as decided):**
+**Open decisions (not yet decided):**
 
 1. **Operator CLI ownership.** The federation/observability workstream needs
    an operator control surface (enroll node, view swarm trust, approve rating
-   deltas, inspect telemetry). Candidates: `starga` umbrella CLI (shim
-   currently dangling — `~/starga-cli` missing), `mind` (rejected — domain-locked
-   compiler), a new `naestro` CLI (naestro is API-driven, has no CLI by design).
-   Working lean: `starga` as the single umbrella that drives naestro's API.
-   **Decide at review.**
+   deltas, inspect telemetry). Candidates: a `starga` umbrella CLI, `mind` (rejected — domain-locked
+   compiler), or a new CLI of the OS-level governance layer (that layer is API-driven, with no CLI by design).
+   Working lean: `starga` as the single umbrella that drives the governance layer's API.
 2. **mind-nerve as a CLI.** Working assumption: mind-nerve stays a
    library + daemon + MCP tool, *not* a product CLI (keeps only the small
-   `learn`/runtime-dir admin binary). Don't re-fatten the router with
-   operator commands. **Confirm at review.**
+   `learn`/runtime-dir admin binary). The router takes on no
+   operator commands.
 3. **Decentralized vs central LLM-model observability.** Lean: decentralized
    signed-telemetry gossip over the mind-mem append-only path (no conflict
    resolution — telemetry is monotonic), aggregated-summaries-only for privacy,
-   feeding the trust-rating scorer in naestro. No central collector. This is the
-   *input layer* to the rating system, not a separate system. **Decide at review.**
+   feeding the trust-rating scorer in the OS-level governance layer. No central collector. This is the
+   *input layer* to the rating system, not a separate system.
 
-Build-time framing: these are architecture/ownership calls, settled when we
-review roadmaps before writing the federation code — not pre-committed here.
+Build-time framing: these are architecture/ownership decisions, settled before
+the federation code is written — not pre-committed here.
 
 ### Phase 3 design landables (status: 2026-05-18)
 
@@ -505,7 +503,7 @@ review roadmaps before writing the federation code — not pre-committed here.
 
 ## Comprehensive Malicious-Code Detection (Phase 3 — design, 2026-06-25)
 
-> Goal stated by the operator: a **very comprehensive security scanner that
+> Goal: a **very comprehensive security scanner that
 > detects malicious code other scanners (Cisco/AV/SAST vendors, etc.) cannot
 > understand.** Tracked here because the routing layer is mind-nerve's; the
 > heavy detection engine is a separate subsystem (see ownership boundary).
@@ -540,8 +538,6 @@ something signature engines structurally cannot produce. This reuses the
 exact wedge mind-nerve already carries (Q16.16 determinism + attestation),
 applied to a detection target instead of a routing target.
 
-> Note (no public attribution): frame any external surface as "deterministic
-> semantic malware analysis," never name the inspiration sources.
 
 ### mind-nerve deliverables (the routing slice)
 
@@ -557,7 +553,7 @@ applied to a detection target instead of a routing target.
    Confidence*) so low-confidence findings escalate to a deeper analyzer.
 3. **Verdict-as-routing-input (consumer slice).** mind-nerve *reads* the
    `mind-scan` engine's attested verdict and uses it as a routing/escalation
-   signal — exactly the thin-consumer pattern used for the naestro
+   signal — exactly the thin-consumer pattern used for naestro's
    trust-rating (mind-nerve consumes the verdict; it does not own the
    detection math or the evidence chain).
 
@@ -580,10 +576,10 @@ applied to a detection target instead of a routing target.
   deliverable 3; until then mind-nerve can ship deliverables 1–2 routing to
   the *existing* security-skill corpus (which is already large and learnable
   into the route table today).
-- **Open decision (defer to roadmap review):** does the detection engine live
-  as a standalone `mind-scan` repo, inside naestro's governance layer (it is
-  an OS-level safety concern), or as a MIND-compiled analyzer kernel? Decide
-  at review — do not pre-commit. This roadmap entry only commits mind-nerve's
+- **Open decision (not yet decided):** does the detection engine live
+  as a standalone `mind-scan` repo, inside naestro (it is
+  an OS-level safety concern), or as a MIND-compiled analyzer kernel? It is not
+  pre-committed. This roadmap entry only commits mind-nerve's
   routing slice.
 
 ## Non-goals (now and ever)
@@ -593,7 +589,7 @@ applied to a detection target instead of a routing target.
 - Conversational state. Stateless per call; calling host owns history.
 - Tool execution. Routing only; the host calls the chosen tool itself.
 - Multi-modal input. Text in, route IDs out. Audio / image routing is a
-  separate question handled by separate models (mind-voice, future).
+  separate question handled by separate models (future).
 - A general decision engine (ruled 2026-11-06). Every answer, including the typed
   answers and the abstention in "Typed routing answers and a real abstention", is over
   mind-nerve's own route table. Questions whose options the caller writes at call time
@@ -606,7 +602,7 @@ applied to a detection target instead of a routing target.
 
 | Repo | Role |
 |---|---|
-| `mind-runtime` | Provides the 18-backend lowering matrix mind-nerve compiles against |
+| MIND runtime | Provides the 18-backend lowering matrix mind-nerve compiles against |
 | `mind-mem` | v4.1 §7 tool-routing preselector consumes mind-nerve at the MCP layer |
 | `MindLLM` | Per-neuron weight attestation discipline applies symmetrically to mind-nerve |
 | native-MIND training pipeline | v3.x deterministic fine-tuning path applies to mind-nerve training in Phase 2 |
@@ -807,7 +803,7 @@ always matches the installed version** — the CLI serves the guide, not the pro
 ## Pure-MIND Self-Hosting Migration
 
 > Ecosystem-wide milestone — gated on the `mind` compiler reaching self-host completeness.
-> **End state (operator directive, 2026-08-10): NO language other than MIND in
+> **End state (decision 2026-08-10): NO language other than MIND in
 > this repository.** Python, TypeScript, and shell are deleted component by
 > component as each MIND replacement is byte-proven against them — the Python
 > tree is the migration oracle and survives exactly until each proof lands,
@@ -875,8 +871,7 @@ the first draws a line: **can mind-nerve catalog and select LLM models**, and
 ### The boundary: mind-nerve routes to manifests, never binds seats
 
 **Decision: the model catalog does NOT live in mind-nerve.** Model selection
-stays in naestro (`services/runtime/kernel.routing.ts`,
-`kernel.routing-health.ts`, `kernel.routing-lineage.ts`), which already owns
+stays in naestro, which already owns
 it, and where provider-concentration limits are already a constitutional rule.
 
 The reason is a property difference, not a preference. mind-nerve's catalog is
@@ -898,17 +893,17 @@ The seam that composes them without merging:
 | Concern | Home |
 |---|---|
 | Intent → artifact (skills, agents, MCP servers) over a frozen table | **mind-nerve** |
-| Model seat selection by live health / quota / cost | **naestro** (`kernel.routing-health.ts`) |
+| Model seat selection by live health / quota / cost | **naestro** |
 | Route decision + skill-read telemetry | **mind-nerve** hook pair (built) |
-| Model-call observability, lineage, replay | **naestro** (R76 event stream) |
+| Model-call observability, lineage, replay | **naestro** (event stream) |
 
 mind-nerve *can* route to an MCP server entry, and an MCP server can be a model
 gateway — so the router already reaches models by naming a static manifest,
 without knowing that model's health. Selection among live seats stays naestro's
 call. **mind-nerve says "this intent wants a model gateway"; naestro says "and
-today that is seat X, because three seats are billing-dead."**
+today that is seat X, because it is healthy and within quota."**
 
-**Non-goal, stated so a future agent cannot accidentally build it:** mind-nerve
+**Non-goal:** mind-nerve
 does not enumerate, health-check, price, or select LLM model endpoints, and does
 not hold provider credentials. Adding a second model router here would create
 exactly the two-systems-disagreeing failure the federation ownership correction
@@ -928,7 +923,7 @@ Open decision 3 in the federated trust-rating section above asks where LLM-model
 observability lives. **It is not mind-nerve's, under either answer.** Model
 telemetry belongs to naestro's routing-health/lineage surface, feeding the
 rating scorer; the decentralized-gossip-vs-central-collector question is a
-naestro-internal transport call. mind-nerve's read layer is the route-decision
+transport decision inside that layer. mind-nerve's read layer is the route-decision
 and skill-read telemetry it already emits. Decisions 1 and 2 remain open.
 
 ### Post-install rating: the gap `acquire` actually opens
@@ -981,7 +976,7 @@ own score floor or ranking, holds a **second authority over its own decisions**.
 It can then improve its measured accuracy by narrowing what it is willing to
 route to — the same failure class as a search loop that optimises a lower bound
 by weakening its own judge, and the same class the campaign-config
-`forbidden_files` discipline and mind-lab §0's single-keep/discard-authority
+`forbidden_files` discipline and the single keep/discard-authority
 rule exist to prevent.
 
 Constraint, binding on any implementation:
@@ -997,16 +992,15 @@ cheap now and expensive to retrofit once a feedback path is wired.
 
 **Relationship to trust-rating (above).** N1–N3 are *node-local, behavioural*
 signals over artifacts this node installed. They are not the federated
-trust-rating system — that is naestro's (R19), and mind-nerve consumes its
+trust-rating system — that is naestro's, and mind-nerve consumes its
 output as a routing input. If both ever exist, node-local rating is one possible
 *input* to naestro's scorer, never a competing score computed here.
 
 **Prior-art note.** The event-stream/observability architecture belongs to
-naestro R76–R78; nothing here duplicates it. What is mind-nerve-specific is the
+the orchestration layer; nothing here duplicates it. What is mind-nerve-specific is the
 *record shape* (route decision + skill read), which already exists, and the
 aggregation and self-rating constraint above, which do not. Rating and eviction
-have no external prior art to lean on — the harness shape observed elsewhere is
-a debugging log, which rates nothing; the self-rating trap is ours to name.
+have no established prior art; the self-rating trap is named here.
 
 ## Cross-chain evidence anchor — mind-nerve's leg (identity of an *intent→capability route*)
 
@@ -1031,7 +1025,7 @@ request hash, model hash, result hash, plus the 2026-07-04 additive rationale fi
 the existing attestation envelope, not new machinery.**
 
 - [ ] Canonical route-member preimage over `freeze_id` + model hash + matched-rule id.
-      No clock, no randomness, no map-iteration order — the MIND-Law evidence-preimage
+      No clock, no randomness, no map-iteration order — MIND-Law's evidence-preimage
       discipline applies verbatim.
 - [ ] **Absent encoding.** A compile with no routing decision above it must still
       produce a valid anchor with this member explicitly recorded as absent — never
@@ -1058,8 +1052,8 @@ this route was in force*. Merging them turns evidence into a metric.
 
 ## Typed routing answers and a real abstention: Choice/Score/Noul instead of one scalar (2026-09-20, Proposed)
 
-**Status: PROPOSED — source audited, our-side mapping NOT audited. Do not implement
-before the audit box at the bottom is discharged.**
+**Status: PROPOSED — source audited, mapping to this product NOT audited. Implementation
+requires the audit box at the bottom to be closed.**
 
 `mind_nerve_route` today answers every intent the same way: a ranked top-K with one
 scalar relevance score per skill. That single shape is asked to carry three different
@@ -1121,7 +1115,7 @@ with reproducible routing. The Q16.16 constraint (cross-arch bit-identity,
 non-negotiable) is the whole reason routing scores are reproducible today; a remote
 probabilistic oracle would be the one non-reproducible node in the table.
 
-Also not taken: their reliability vocabulary. Their guarantee is that an answer is a
+Also not taken: a reliability vocabulary whose guarantee is that an answer is a
 valid member of the offered set — a schema property, not a correctness property. We can
 prove something narrower and harder, and should not borrow a word that overclaims.
 
@@ -1129,11 +1123,10 @@ prove something narrower and harder, and should not borrow a word that overclaim
 
 **Source side: AUDITED 2026-09-20.** The three question types, the returned probability
 distribution, the confidence-from-distribution-shape derivation, the 255-option ceiling,
-and the "flat distribution means no clear winner" reading were each read from the
-vendor's own published documentation, not from secondary coverage or a screenshot.
+and the "flat distribution means no clear winner" reading were each checked against
+primary documentation, not secondary coverage or a screenshot.
 
-**Correction to an earlier session claim:** an earlier read of this prior art asserted
-all three primitives return confidence. They do not — the boolean-style primitive
+**Correction:** not all three primitives return confidence — the boolean-style primitive
 returns a bare 0–1 value with no confidence field. Any design that assumes a uniform
 confidence return across all three question types is wrong.
 
@@ -1168,7 +1161,7 @@ more separable decision at each level than one flat top-K.
 - [ ] **Level-by-level routing, behind a flag.** Score the intent against domain nodes,
   keep the top few, descend, and score leaves only inside the kept subtrees. Same Q16.16
   deterministic scorer at every level. Flag off means today's flat top-K, byte-identical.
-- [ ] **Constrained output wherever a model picks the skill.** Any seat that chooses
+- [ ] **Constrained output wherever a model picks the skill.** Any model that chooses
   among routed skills may only emit an id that exists in the table. An invented skill
   name becomes impossible rather than caught afterwards.
 - [ ] **Dedup is a prerequisite, not a side effect.** The live table's duplicated
@@ -1185,7 +1178,7 @@ scorer does, the tree is too lossy; fall back to using it as a boost, or decline
 
 ## Signals, rules, selection: splitting the route decision into layers, and replaying policy changes before they ship (2026-09-28, Proposed)
 
-> Prior-art shape observed in recent open-source model-routing work. Ideas only —
+> Based on recent research (verify claims, revision and artifact rights before reproduction). Ideas only —
 > no code, no dependency.
 
 ### 1. Three layers instead of one score
@@ -1218,13 +1211,13 @@ dedup needs — it proves the dedup changed only what it meant to change.
 ### Status
 
 Proposed; nothing built (training freeze). Replay (2) first — it is the safety
-net for everything else, including (1). Model/seat routing from the same review
-is in the naestro roadmap (R111), not here: mind-nerve routes to manifests,
+net for everything else, including (1). Model/seat routing from the same research
+is in naestro's roadmap, not here: mind-nerve routes to manifests,
 never binds seats.
 
 ## The open catalog: every public skill, agent and MCP server, rated (2026-10-03, Proposed)
 
-> Prior-art shape observed in a public skills registry and its install CLI. Ideas
+> Based on recent research (verify claims, revision and artifact rights before reproduction). Ideas
 > only, no code, no dependency.
 
 Today `acquire` pulls from nine curated sources, and the hub holds about 1,400
@@ -1259,7 +1252,7 @@ Added to the existing nine, each a separate, rate-limited adapter:
   servers or agent skills.
 
 Crawling is polite and slow (days, not one run), honours each source's terms and
-rate limits, and runs under naestro's R116 admission control on the shared box.
+rate limits, and runs under the host's admission control.
 
 ### 3. What a catalog row holds
 
@@ -1279,13 +1272,13 @@ Each dimension is stored and shown separately, with its source and date:
 | Security | our fail-closed scan plus outside scanner verdicts | Ours is the deciding check |
 | License | SPDX detection | Unlicensed means "link only" |
 | Maintenance | last push, open-issue age, tree-hash churn | |
-| Quality | a static check of the SKILL.md (frontmatter, triggers, length, dead references), the same checks skill-improver runs on our own hub | |
+| Quality | a static check of the SKILL.md (frontmatter, triggers, length, dead references), the same checks our skill-quality tooling runs on our own hub | |
 | Observed use | N1 aggregation (times projected vs. actually read) for artifacts we installed | Node-local only |
 
 A summary grade may be shown for humans, computed by a published, versioned
 formula over these dimensions. The N3 constraint above applies unchanged: no
 rating ever moves the score floor, reorders routing or evicts a route on its
-own. Federated, cross-node trust scores remain naestro's (R19); this catalog is
+own. Federated, cross-node trust scores remain naestro's; this catalog is
 one input to that scorer.
 
 ### 5. The self-improvement loop
@@ -1294,22 +1287,22 @@ one input to that scorer.
    logged as a gap (query hash only, never the prompt).
 2. **Catalog search.** Each gap is matched against the catalog. A hit becomes an
    acquire proposal with its rating attached.
-3. **Draft when nothing exists.** No hit means skill-improver drafts a new hub
+3. **Draft when nothing exists.** No hit means the skill-quality tooling drafts a new hub
    skill for the gap.
 4. **Upstream drift.** For every acquired skill, the tree hash is re-checked. A
    change upstream triggers a re-scan and an update proposal, never a silent pull.
 5. **Better version found.** When a catalog item covers the same intent as a hub
-   skill and rates higher, skill-improver proposes a merge of what the hub
+   skill and rates higher, the skill-quality tooling proposes a merge of what the hub
    version is missing.
 
-Every step ends in a proposal. Approval follows naestro's R117 autonomy levels:
+Every step ends in a proposal. Approval follows naestro's autonomy levels:
 crawling and rating run automatically, acquiring asks first, nothing is
 published.
 
 ### 6. Scope boundary
 
-The catalog is internal. The 2026-06-12 operator decision (no public skills-DB
-surface, on-prem only, naestro R36) still holds; a public catalog would need a
+The catalog is internal. The 2026-06-12 decision (no public skills-DB
+surface, on-prem only) still holds; a public catalog would need a
 new decision and a terms review of every source.
 
 ### 7. Implementation: pure MIND
@@ -1326,7 +1319,7 @@ piece is `.mind` source compiled by `mindc`:
   same kernel the route table uses.
 - **Source adapters** parse registry JSON and SKILL.md frontmatter in MIND.
   Network fetch is the one piece MIND cannot do in-tree today: it comes from
-  mind-parser (itself MIND) once its live-acquisition milestone lands. Until
+  a MIND-native fetch library (itself MIND) once its live-acquisition milestone lands. Until
   then, the crawl does not start; there is no Python crawler to retire later.
 - **No new Python.** `python/mind_nerve/acquire.py` is the existing Phase 1
   surface. Its nine sources are ported to the same MIND adapters as part of this
@@ -1343,10 +1336,9 @@ formula is revised before any expansion.
 
 Proposed; nothing built. First slice, in MIND: the catalog row codec plus the
 tree-hash drift check (no network needed), then the registry adapter once
-mind-parser can fetch. The bulk crawl waits for R116 admission control. Fetch
-and extraction move to mind-parser once its live-acquisition milestone lands,
+the MIND-native fetch library can fetch. The bulk crawl waits for admission control. Fetch
+and extraction move to that library once its live-acquisition milestone lands,
 so every catalog row carries a reproducible extraction record.
-
 
 ---
 
@@ -1416,12 +1408,11 @@ If neither byte student beats students (a) and (b) on the held-out multilingual 
 Proposed. Nothing built.
 
 - Depends on the Phase 2 native-MIND trainer (Hard prerequisite 2) and the native BPE trainer.
-- Through them, it depends on CRX-09 (the pinned i64 division and shift contract) and CRX-02 (`mindc test --backend native`) for the trainer KATs.
-- Tests that read the corpus file need CRX-55 (a MIND program reading a file under `mindc test`).
+- Through them, it depends on the compiler's pinned i64 division and shift contract and on `mindc test --backend native` for the trainer KATs.
+- Tests that read the corpus file need a MIND program able to read a file under `mindc test`.
 - Ordered after the plain-retrieval default-gate rule.
 
 An architecture audit verdict is required before implementation.
-
 
 ---
 
@@ -1485,7 +1476,7 @@ If a ceiling removes the gold route on intents whose gold route is labelled with
 Proposed. Nothing built.
 
 - The catalog fields are added in the MIND port of the catalog builder, never in the Python catalog-builder.
-- Tests that read manifests need CRX-55 (a MIND program reading a file under `mindc test`) or CRX-02 (`mindc test --backend native`). Until then they run on in-memory fixtures.
+- Tests that read manifests need a MIND program able to read a file under `mindc test`, or `mindc test --backend native`. Until then they run on in-memory fixtures.
 
 An architecture audit verdict is required before implementation.
 
@@ -1565,7 +1556,7 @@ Proposed. Nothing built.
 - Depends on the compile-check gate skill and the benchmark-track skill in the skill hub.
 - Depends on the MIND port of the eval metrics.
 - Depends on native route parity before the native number alone is reported.
-- Unit tests of the eval reader need CRX-55 (a MIND program reading a file under `mindc test`) or CRX-02 (`mindc test --backend native`). Until then they run on in-memory fixtures.
+- Unit tests of the eval reader need a MIND program able to read a file under `mindc test`, or `mindc test --backend native`. Until then they run on in-memory fixtures.
 
 An architecture audit verdict is required before implementation.
 
@@ -1653,8 +1644,8 @@ set, that is published as measured, and a work package raises the code until it 
 target is not lowered.
 
 - **Status:** Proposed. Nothing built.
-  - Depends on CRX-30 (std/bigint) or the in-repo multi-limb interim for the exact binomial arithmetic.
-  - Depends on CRX-55 or CRX-02 for tests that read the eval set.
+  - Depends on the compiler's `std/bigint` or the in-repo multi-limb interim for the exact binomial arithmetic.
+  - Depends on file reads under `mindc test` or on `mindc test --backend native` for tests that read the eval set.
   - Depends on the MIND port of the encoder quantizer.
   An architecture audit verdict is required before implementation.
 
@@ -1712,13 +1703,12 @@ differs; for an encoder layer it also prints the layer and window index.
 - **Status:** Proposed. Nothing built.
   - Extends the bit-identity harness with no change to its existing gate.
   - Depends on the MIND port of the bit-identity harness with an ARM64 CI line.
-  - Unit tests that read trace files need CRX-55 (a MIND program reading a file under
-    `mindc test`) or CRX-02 (`mindc test --backend native`). Until then they run on in-memory
+  - Unit tests that read trace files need a MIND program able to read a file under
+    `mindc test`, or `mindc test --backend native`. Until then they run on in-memory
     buffers.
   An architecture audit verdict is required before implementation.
 
 ---
-
 
 ## Quantization gap of the shipped Q16.16 encoder, measured per routing decision (2026-10-29, Proposed)
 
@@ -1766,7 +1756,7 @@ If the top-1 flip rate is zero on held-out for every checkpoint while top-5 over
 Proposed. Nothing built.
 
 - Depends on the MIND ports of the overlap bench and the encoder quantizer.
-- File-reading tests need CRX-55 or CRX-02.
+- File-reading tests need file reads under `mindc test` or `mindc test --backend native`.
 - The optimizer choice stays with the native-trainer design and its cutover gate.
 
 An architecture audit verdict is required before implementation.
@@ -1893,7 +1883,7 @@ interval, the eval set does not represent the deployment, and that mode stays of
 the eval set is fixed.
 
 - **Status:** Proposed. Nothing built.
-  - Tests that read recorded calls need CRX-55 or CRX-02, as for the entries above. Until then
+  - Tests that read recorded calls need file reads under `mindc test` or `mindc test --backend native`, as for the entries above. Until then
     they run on in-memory buffers.
   - The trace-context field is a response-envelope field with no hash coverage; its layout needs
     the architecture audit.
@@ -1937,32 +1927,30 @@ If the best candidate signal gives N below 0.5 on the held-out set, the determin
 
 - **Status:** Proposed. Nothing built.
   - Needs the eval set and the `mind-nerve eval` command from the entry above.
-  - Tests that read the eval set need CRX-55 or CRX-02, as for the entries above. Until then they run on in-memory fixtures.
+  - Tests that read the eval set need file reads under `mindc test` or `mindc test --backend native`, as for the entries above. Until then they run on in-memory fixtures.
   An architecture audit verdict is required before implementation.
 
 ## Deferred load-aware adaptive routing study (2026-11-28)
 
 Study bounded adaptive computation routing using measured queue load, uncertainty and latency budgets; deterministic tie-break, cancellation and replay. Compare fixed and adaptive routing on public fixtures, with fairness and starvation checks.
 
-Based on recent research (verify claims, revision and artifact rights before reproduction). BACKLOG/NOT_RUN; existing priorities and owner gates unchanged. No implementation, training, deployment or spend authorized.
-
+Based on recent research (verify claims, revision and artifact rights before reproduction). Status: Proposed; not started. Existing priorities and approval gates are unchanged. No implementation, training, deployment or spend is authorized.
 
 ## Deferred neural integrity and adaptation (2026-11-29)
 
 Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue and route behavior at the routing layer, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
 
-BACKLOG/NOT_RUN; documentation only, existing gates unchanged. No implementation, training, spending or deployment authorized.
-
+Status: Proposed; not started. Documentation only; existing gates are unchanged. No implementation, training, spending or deployment is authorized.
 
 ## Research integration ownership — reuse before implementation (2026-11-29)
 
 Own standalone intent preselection and routing scores. Reuse the existing deterministic routing interface, its determinism tests and the evidence replay tests. Host owns execution authorization and resource scheduling; no general orchestrator, model editor or private dependency.
 
-Inventory existing APIs and reuse qualified contracts before implementation; no parallel subsystem. BACKLOG/NOT_RUN; existing gates and priorities unchanged.
+Requirement: reuse existing APIs and qualified contracts; no parallel subsystem. Status: Proposed; not started. Existing gates and priorities are unchanged.
 
 ## Deferred study: similarity-based intent preselection (2026-11-29)
 
-Status: BACKLOG / NOT_RUN. Documentation only. No implementation, training, spend or deployment is authorized. Existing priorities and owner gates are unchanged. Based on recent research (verify claims, revision and artifact rights before reproduction). This package stays standalone and uses public fixtures only.
+Status: Proposed; not started. Documentation only. No implementation, training, spend or deployment is authorized. Existing priorities and approval gates are unchanged. Based on recent research (verify claims, revision and artifact rights before reproduction). This package stays standalone and uses public fixtures only.
 
 Owned work: standalone intent and capability preselection experiments. The caller supplies the similarity scores. This package adds no alignment library and grants no authorization. Tests: deterministic fixtures, abstention, fallback and false routing.
 
@@ -1970,20 +1958,20 @@ Acceptance: pinned versions and fixtures, independent held-out controls, paired 
 
 ## Formal verification research delta (2026-11-30)
 
-Status: BACKLOG / NOT_RUN. Existing priorities and acceptance gates prevail.
+Status: Proposed; not started. Existing priorities and acceptance gates prevail.
 
 Proposed generic research: deterministic transport and replay of content-addressed verification tasks and receipts over existing interfaces. Bind job identity, dependency digests, checker version, scope and authorization; enforce idempotence, cancellation and bounded retries. Test partitions, crash recovery, tampering and stale receipts; measure overhead. Worker consensus is not proof.
 
 ## Verified native computation and research quality (2026-11-30)
 
-Status: BACKLOG / NOT_RUN. Existing priorities, rights, budget and owner gates prevail. No implementation or training launched by this documentation update.
+Status: Proposed; not started. Existing priorities, rights, budget and approval gates prevail. No implementation or training is authorized by this entry.
 
 Owned work: Generic standalone capability scoring with held-out calibration, uncertainty, abstention and fallback; no private integrations.
 
 Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
 
-## PCG — 2026-12-01
+## Scoped deterministic candidate generation (2026-12-01)
 
-Bind content-addressed proposal batches to request/session, frozen source snapshot, ordered candidate IDs, schema, seed/profile and deadline. Reuse transport; test partial/stale/duplicate batches, ordering, cancellation and exact replay. No authorization or execution.
+Bind content-addressed proposal batches to request/session, frozen source snapshot, ordered candidate IDs, schema, seed/profile and deadline. Reuse the existing deterministic transport. Tests cover partial, stale and duplicate batches, ordering, cancellation and exact replay. No authorization or execution.
 
 Status: Proposed; implementation and validation pending. Existing technical and release requirements remain in force. Default off.

@@ -157,7 +157,7 @@ wheel via `pyproject.toml` package-data.
       follow-up from the 2026-08-10 audit.
 - [ ] CUDA variant (`--target=cuda`) — the bit-identity harness's CUDA leg is
       an unimplemented sentinel (`CUDA_DEFERRED_TO_V0_4_1`); hardware is no
-      longer a blocker (U1 RTX 3080 live). Task #57 stays open until the CUDA
+      longer a blocker (an RTX 3080 is available). The CUDA item stays open until the CUDA
       emit path exists and the SHA run is recorded.
 
 ## A1.4 harness status (re-assessed 2026-08-10)

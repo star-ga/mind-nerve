@@ -67,7 +67,7 @@ for r in result.routes:
 | | |
 | :--- | :--- |
 | **96.06% top-5 accuracy** | against 11,922 routing candidates (v1.1-oss catalog) |
-| **2.6× faster deterministic routing than PyTorch** | 0.58 ms mean / 0.97 ms p95 on the routing/score step, byte-identical top-K on every run (U1 12-core bare metal, native Q16.16 backend) |
+| **2.6× faster deterministic routing than PyTorch** | 0.58 ms mean / 0.97 ms p95 on the routing/score step, byte-identical top-K on every run (12-core i7-5930K bare metal, native Q16.16 backend) |
 | **Byte-identical, cross-substrate determinism** | Q16.16 fixed-point + SHA-256 tie-break — same top-K every run, no IEEE-754 fallback — a structural guarantee numpy/PyTorch can't offer |
 | **~99% token reduction** | on a 4,400-skill Claude Code catalog per turn (only the top-K load) |
 | **One-line install** | `mind-nerve-install install --cli claude-code --with-preselect` |
@@ -344,7 +344,7 @@ The same drop-the-decoder + sliding-window encoder design, compiled to a
 native MIND Q16.16 fixed-point `cdylib` that ships inside the wheel and is
 the **default backend**. The **routing/score step is a measured, shipped
 win**: 0.58 ms mean / 0.97 ms p95 across all 12 hardware threads
-(i7-5930K, U1 bare metal) — **2.6× faster than PyTorch at the same step**
+(i7-5930K, 12-core bare metal) — **2.6× faster than PyTorch at the same step**
 (PyTorch: 1.52 ms mean / 3.77 ms p95), with byte-identical top-K on every
 run. That is the Phase 2 core wedge, and it is done. What's still ahead:
 optimizing the encode step (the embedding forward pass ahead of scoring —
@@ -411,7 +411,7 @@ Status, as of v0.3.1 (mindc 0.10.2):
 ## Design constraints
 
 - **Deterministic, byte-identical routing** — the score step (0.58 ms
-  mean / 0.97 ms p95, U1 12-core bare metal) is 2.6× faster than PyTorch
+  mean / 0.97 ms p95, i7-5930K 12-core bare metal) is 2.6× faster than PyTorch
   at the same step and returns the identical top-K on every run, Q16.16
   fixed-point throughout with no IEEE-754 fallback in the inference path.
 - **Latency p95 ≤ 30 ms on CPU** — the end-to-end target/direction for

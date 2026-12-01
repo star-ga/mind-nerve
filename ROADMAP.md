@@ -1981,3 +1981,9 @@ Status: BACKLOG / NOT_RUN. Existing priorities, rights, budget and owner gates p
 Owned work: Generic standalone capability scoring with held-out calibration, uncertainty, abstention and fallback; no private integrations.
 
 Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
+
+## PCG — 2026-12-01
+
+Bind content-addressed proposal batches to request/session, frozen source snapshot, ordered candidate IDs, schema, seed/profile and deadline. Reuse transport; test partial/stale/duplicate batches, ordering, cancellation and exact replay. No authorization or execution.
+
+Status: BACKLOG / NOT_RUN, actionable. Local CLI: inspect HEAD, reconcile existing interfaces, implement/test earliest eligible owned native work, debug, record commands, fixture/toolchain hashes and actual results, commit. NOT_RUN alone is not a blocker; record exact prerequisite/owner/unblock condition and continue independent work. Existing priorities, rights, budget, confidentiality and release gates prevail. Default off; no implementation, training, spend or deployment launched by this roadmap update.

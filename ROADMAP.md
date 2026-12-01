@@ -1986,4 +1986,4 @@ Acceptance: pinned fixtures, independent reference, matched budgets where applic
 
 Bind content-addressed proposal batches to request/session, frozen source snapshot, ordered candidate IDs, schema, seed/profile and deadline. Reuse transport; test partial/stale/duplicate batches, ordering, cancellation and exact replay. No authorization or execution.
 
-Status: BACKLOG / NOT_RUN, actionable. Local CLI: inspect HEAD, reconcile existing interfaces, implement/test earliest eligible owned native work, debug, record commands, fixture/toolchain hashes and actual results, commit. NOT_RUN alone is not a blocker; record exact prerequisite/owner/unblock condition and continue independent work. Existing priorities, rights, budget, confidentiality and release gates prevail. Default off; no implementation, training, spend or deployment launched by this roadmap update.
+Status: Proposed; implementation and validation pending. Existing technical and release requirements remain in force. Default off.

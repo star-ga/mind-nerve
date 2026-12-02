@@ -4,6 +4,8 @@
 
 Phased delivery plan. Dates are revised as the work they depend on lands or slips.
 
+Roadmap entries of 2026-12-01 on compact layout, parallel kernels and device records are in [docs/roadmap/2026-12-01-compact-layout.md](docs/roadmap/2026-12-01-compact-layout.md). Status: Proposed; implementation and validation pending.
+
 ## Guiding constraints
 
 These hold across every phase. If a phase violates one, the phase has not

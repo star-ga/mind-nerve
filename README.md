@@ -8,6 +8,7 @@
   <strong>Intent-classification preselector for agent runtimes.</strong><br>
   <em>Every skill available. Few in context.</em>
 </p>
+<p align="center">Developed by STARGA, Inc. (<a href="https://star.ga">https://star.ga</a>)</p>
 
 <p align="center">
   <strong>Mind-Nerve</strong> implements a drop-the-decoder + sliding-window encoder design compiled to native Q16.16 fixed-point — the same deterministic architecture as MIND, designed for byte-identical routing output across substrates. The native backend reproduces a pinned bit-identity reference on x86_64, and the underlying MIND Q16.16 substrate is verified byte-identical across x86_64 (AVX2) and ARM64 (NEON) on real hardware. The open-source release ships CPU backends only;

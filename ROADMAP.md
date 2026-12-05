@@ -1985,3 +1985,10 @@ Status: BACKLOG / NOT_RUN — actionable extension of existing federation, Bindi
 ## Learned routing recommendations (2026-12-03)
 
 Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline-qualified recipient, timing and fan-out proposals conditioned on task and capability. Compare broadcast, sparse and hierarchical routing at matched budgets; measure delivery, congestion, redundant work and task success. Deny unauthorized routes; preserve trust and federation ownership, deterministic fallback and route evidence. Research reference: https://arxiv.org/abs/2611.08615v2; verify rights and reproduce before claims. All new implementation, training infrastructure, tests, verification logic, tooling, adapters and shims must be Pure MIND; absent compiler primitives are explicit prerequisites. Existing authorization, independent qualification and owner gates prevail. No training, spending or deployment authorized.
+
+
+## Cryptographic agility and evidence continuity (2026-12-05)
+
+Status: BACKLOG / NOT_RUN. Extend existing ownership and interfaces; all new implementation and tests Pure MIND. Existing security and release gates prevail. No production migration authorized.
+
+Extend existing federation/BindingRecord PQC work with authenticated profile and key-epoch migration, provider revocation and historical verification of discovery/registration receipts. Preserve canonical IDs and qualified signature profile; test stale registration, incompatible peer, one failed leg and downgrade refusal. No new cryptographic implementation.

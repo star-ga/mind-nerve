@@ -2001,3 +2001,12 @@ Status: proposed / NOT_RUN. Research intake; no implementation or release claim.
 Own generic bounded adaptive proposal feedback: record observations, counterexample and candidate identifiers, deterministic replay, uncertainty and independent acceptance/rejection. Separate learning or ranking from authorization and activation; no automatic mutation of runtime or policy. Test stale feedback, drift, cancellation and deterministic state replay.
 
 Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with rationale and prerequisites; preserve active priorities and existing approval gates. Eligible native work Pure MIND; independently verify before promotion. No training, spend, deployment or publication authorized.
+
+
+## Deterministic epistemic intelligence — EpICL research (2026-12-05)
+
+Status: PROPOSED / NOT_RUN. Reference: https://arxiv.org/abs/2612.04473 ; https://github.com/ElSacho/EpICL . Tabular findings do not establish generalization. Pin source/version and code/data/weight rights separately.
+
+Own generic bounded uncertainty-aware adaptive feedback: distinguish evidence shortage from residual variability under declared model, record posterior reference/calibration scope, select candidate evidence request under explicit budget and independent admission. Test correlated/stale feedback, uncertainty drift, abstention, cancellation and replay; no automatic activation or confidence-as-authority.
+
+Worker: inspect HEAD, reconcile overlapping contracts, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; preserve existing priorities and compiler/security/release gates. Eligible native work Pure MIND; independently verify, test/debug and commit eligible authorized work only. No new training, spending, deployment or publication authorized.

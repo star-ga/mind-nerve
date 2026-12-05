@@ -1992,3 +1992,12 @@ Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline
 Status: BACKLOG / NOT_RUN. Extend existing ownership and interfaces; all new implementation and tests Pure MIND. Existing security and release gates prevail. No production migration authorized.
 
 Extend existing federation/BindingRecord PQC work with authenticated profile and key-epoch migration, provider revocation and historical verification of discovery/registration receipts. Preserve canonical IDs and qualified signature profile; test stale registration, incompatible peer, one failed leg and downgrade refusal. No new cryptographic implementation.
+
+
+## Machine-native program synthesis and verified evolution (2026-12-05)
+
+Status: proposed / NOT_RUN. Research intake; no implementation or release claim.
+
+Own generic bounded adaptive proposal feedback: record observations, counterexample and candidate identifiers, deterministic replay, uncertainty and independent acceptance/rejection. Separate learning or ranking from authorization and activation; no automatic mutation of runtime or policy. Test stale feedback, drift, cancellation and deterministic state replay.
+
+Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with rationale and prerequisites; preserve active priorities and existing approval gates. Eligible native work Pure MIND; independently verify before promotion. No training, spend, deployment or publication authorized.

@@ -2019,3 +2019,11 @@ Status: BACKLOG / NOT_RUN. Reference: https://arxiv.org/abs/2612.06276 ; https:/
 Own bounded adaptive retention feedback, not routing kernels: observe recall failures, evidence dependency, novelty and qualified uncertainty, propose quota/retention changes under explicit budgets and independent gates. Record versioned outcomes, stable replay and abstention; test stale/missing feedback, correlated error, oscillation/hysteresis, cancellation and budget exhaustion. No automatic activation, permission changes or inference-time training.
 
 Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; existing priorities and compiler/security/release gates prevail. Eligible native work Pure MIND; independent oracle and test/debug/verification before promotion. NOT_RUN alone is not a blocker for eligible authorized work. No training, spend, deployment or publication authorized.
+
+## DRFC — Dendritic Resonance Field Computing (2026-12-05)
+
+Status: BACKLOG / NOT_RUN. Source: https://doi.org/10.1038/s41467-026-77929-8 ; reference https://github.com/BICLab/Dendritic-Foundation-Model/tree/ff6d6a3feac0eafd3fb26441087c2e7db6724d8f . Audit rights and scope; independent Pure-MIND work only.
+
+Extend existing ARMR/DEI feedback contracts with bounded compartment-level diagnostics, saturation/starvation and drift signals, deterministic candidate feedback only; no direct live weight/topology mutation or effect authority. Test stale or forged profile and budget violations.
+
+Worker: inspect HEAD and existing contracts; ADOPT/MERGE/DEFER/REJECT with evidence and prerequisites, freeze fixtures, independently verify eligible authorized work, test/debug and commit. Existing priorities, compiler, security, architecture and release gates prevail. No training, spend, deployment or publication authorized; no claimed upstream performance transfer.

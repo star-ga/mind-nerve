@@ -2010,3 +2010,12 @@ Status: PROPOSED / NOT_RUN. Reference: https://arxiv.org/abs/2612.04473 ; https:
 Own generic bounded uncertainty-aware adaptive feedback: distinguish evidence shortage from residual variability under declared model, record posterior reference/calibration scope, select candidate evidence request under explicit budget and independent admission. Test correlated/stale feedback, uncertainty drift, abstention, cancellation and replay; no automatic activation or confidence-as-authority.
 
 Worker: inspect HEAD, reconcile overlapping contracts, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; preserve existing priorities and compiler/security/release gates. Eligible native work Pure MIND; independently verify, test/debug and commit eligible authorized work only. No new training, spending, deployment or publication authorized.
+
+
+## Adaptive memory routing — Ark research extension (2026-12-05)
+
+Status: BACKLOG / NOT_RUN. Reference: https://arxiv.org/abs/2612.06276 ; https://github.com/goombalab/ark . Pin upstream revision and artifact rights before reuse; reported results are not native results.
+
+Own bounded adaptive retention feedback, not routing kernels: observe recall failures, evidence dependency, novelty and qualified uncertainty, propose quota/retention changes under explicit budgets and independent gates. Record versioned outcomes, stable replay and abstention; test stale/missing feedback, correlated error, oscillation/hysteresis, cancellation and budget exhaustion. No automatic activation, permission changes or inference-time training.
+
+Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; existing priorities and compiler/security/release gates prevail. Eligible native work Pure MIND; independent oracle and test/debug/verification before promotion. NOT_RUN alone is not a blocker for eligible authorized work. No training, spend, deployment or publication authorized.

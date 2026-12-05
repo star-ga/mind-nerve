@@ -1982,48 +1982,8 @@ Status: Proposed; implementation and validation pending. Existing technical and 
 
 Status: BACKLOG / NOT_RUN — actionable extension of existing federation, BindingRecord and marketplace provider authentication work. Inventory actual attestation, signed provider registration, discovery and peer trust paths; distinguish proposed and deployed. Adopt versioned authenticated envelopes via existing approved MIND cryptographic interfaces where available, using the exact production ML-DSA-87 AND SLH-DSA-SHAKE-256s profile for qualified artifact/identity signatures subject to owner review. Preserve SHA-256 canonical identities; bind exact schema, payload, nonce, role, peer/provider, tenant, purpose, algorithm and key epoch; authenticate negotiation and prevent downgrade to Ed25519 or single-leg/unsigned acceptance. Historical inspection is separate from production trust. Coordinate transport KEM and session confidentiality with protocol owners; do not duplicate protocol or crypto implementation. Test malformed signatures, swapped/missing legs, unknown/revoked keys, cross-context replay, stale credentials and fallback; measure wire bytes, verification latency and memory. Local CLI: inspect HEAD, implement/reuse, execute/test/debug/independently verify and commit eligible tasks; NOT_RUN is not a blocker. Record prerequisites and continue independent work. Existing security, compiler-first, budget and release gates prevail; no deployment or key rotation authorized.
 
+Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider revocation, and historical verification of discovery and registration receipts. Canonical identifiers and the qualified signature profile do not change. Tests: stale registration, incompatible peer, one failed signature leg, downgrade refusal. No new cryptographic implementation.
+
 ## Learned routing recommendations (2026-12-03)
 
 Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline-qualified recipient, timing and fan-out proposals conditioned on task and capability. Compare broadcast, sparse and hierarchical routing at matched budgets; measure delivery, congestion, redundant work and task success. Deny unauthorized routes; preserve trust and federation ownership, deterministic fallback and route evidence. Research reference: https://arxiv.org/abs/2611.08615v2; verify rights and reproduce before claims. All new implementation, training infrastructure, tests, verification logic, tooling, adapters and shims must be Pure MIND; absent compiler primitives are explicit prerequisites. Existing authorization, independent qualification and owner gates prevail. No training, spending or deployment authorized.
-
-
-## Cryptographic agility and evidence continuity (2026-12-05)
-
-Status: BACKLOG / NOT_RUN. Extend existing ownership and interfaces; all new implementation and tests Pure MIND. Existing security and release gates prevail. No production migration authorized.
-
-Extend existing federation/BindingRecord PQC work with authenticated profile and key-epoch migration, provider revocation and historical verification of discovery/registration receipts. Preserve canonical IDs and qualified signature profile; test stale registration, incompatible peer, one failed leg and downgrade refusal. No new cryptographic implementation.
-
-
-## Machine-native program synthesis and verified evolution (2026-12-05)
-
-Status: proposed / NOT_RUN. Research intake; no implementation or release claim.
-
-Own generic bounded adaptive proposal feedback: record observations, counterexample and candidate identifiers, deterministic replay, uncertainty and independent acceptance/rejection. Separate learning or ranking from authorization and activation; no automatic mutation of runtime or policy. Test stale feedback, drift, cancellation and deterministic state replay.
-
-Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with rationale and prerequisites; preserve active priorities and existing approval gates. Eligible native work Pure MIND; independently verify before promotion. No training, spend, deployment or publication authorized.
-
-
-## Deterministic epistemic intelligence — EpICL research (2026-12-05)
-
-Status: PROPOSED / NOT_RUN. Reference: https://arxiv.org/abs/2612.04473 ; https://github.com/ElSacho/EpICL . Tabular findings do not establish generalization. Pin source/version and code/data/weight rights separately.
-
-Own generic bounded uncertainty-aware adaptive feedback: distinguish evidence shortage from residual variability under declared model, record posterior reference/calibration scope, select candidate evidence request under explicit budget and independent admission. Test correlated/stale feedback, uncertainty drift, abstention, cancellation and replay; no automatic activation or confidence-as-authority.
-
-Worker: inspect HEAD, reconcile overlapping contracts, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; preserve existing priorities and compiler/security/release gates. Eligible native work Pure MIND; independently verify, test/debug and commit eligible authorized work only. No new training, spending, deployment or publication authorized.
-
-
-## Adaptive memory routing — Ark research extension (2026-12-05)
-
-Status: BACKLOG / NOT_RUN. Reference: https://arxiv.org/abs/2612.06276 ; https://github.com/goombalab/ark . Pin upstream revision and artifact rights before reuse; reported results are not native results.
-
-Own bounded adaptive retention feedback, not routing kernels: observe recall failures, evidence dependency, novelty and qualified uncertainty, propose quota/retention changes under explicit budgets and independent gates. Record versioned outcomes, stable replay and abstention; test stale/missing feedback, correlated error, oscillation/hysteresis, cancellation and budget exhaustion. No automatic activation, permission changes or inference-time training.
-
-Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with evidence and prerequisites; existing priorities and compiler/security/release gates prevail. Eligible native work Pure MIND; independent oracle and test/debug/verification before promotion. NOT_RUN alone is not a blocker for eligible authorized work. No training, spend, deployment or publication authorized.
-
-## DRFC — Dendritic Resonance Field Computing (2026-12-05)
-
-Status: BACKLOG / NOT_RUN. Source: https://doi.org/10.1038/s41467-026-77929-8 ; reference https://github.com/BICLab/Dendritic-Foundation-Model/tree/ff6d6a3feac0eafd3fb26441087c2e7db6724d8f . Audit rights and scope; independent Pure-MIND work only.
-
-Extend existing ARMR/DEI feedback contracts with bounded compartment-level diagnostics, saturation/starvation and drift signals, deterministic candidate feedback only; no direct live weight/topology mutation or effect authority. Test stale or forged profile and budget violations.
-
-Worker: inspect HEAD and existing contracts; ADOPT/MERGE/DEFER/REJECT with evidence and prerequisites, freeze fixtures, independently verify eligible authorized work, test/debug and commit. Existing priorities, compiler, security, architecture and release gates prevail. No training, spend, deployment or publication authorized; no claimed upstream performance transfer.

@@ -1991,3 +1991,12 @@ Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider
 ## Learned routing recommendations (2026-12-03)
 
 Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline-qualified recipient, timing and fan-out proposals conditioned on task and capability. Compare broadcast, sparse and hierarchical routing at matched budgets; measure delivery, congestion, redundant work and task success. Deny unauthorized routes; preserve trust and federation ownership, deterministic fallback and route evidence. Research reference: https://arxiv.org/abs/2611.08615v2; verify rights and reproduce before claims. All new implementation, training infrastructure, tests, verification logic, tooling, adapters and shims must be Pure MIND; absent compiler primitives are explicit prerequisites. Existing authorization, independent qualification and owner gates prevail. No training, spending or deployment authorized.
+
+
+## Qualified native heterogeneous execution (2026-12-06)
+
+Status: BACKLOG / NOT_RUN; planned under existing priorities and owner gates. Inventory and reuse current contracts before implementation. Pure MIND wherever supported; explicit minimal bootstrap boundary.
+
+Research deterministic synthetic acquisition fixtures and device-aware local execution for supported sensory/edge models. Separate timestamp and input canonicalization from compute, use bounded buffers and qualified Runtime fallback; no live device access or independent driver.
+
+Acceptance: pinned artifacts and independent CPU oracle, differential and negative tests, actual-device qualification where required, declared substrate tier, reproducible evidence and matched benchmarks; unsupported/NOT_RUN is not PASS. Documentation only; no hardware access, procurement or deployment initiated.

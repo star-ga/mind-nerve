@@ -2000,3 +2000,9 @@ Status: BACKLOG / NOT_RUN; planned under existing priorities and owner gates. In
 Research deterministic synthetic acquisition fixtures and device-aware local execution for supported sensory/edge models. Separate timestamp and input canonicalization from compute, use bounded buffers and qualified Runtime fallback; no live device access or independent driver.
 
 Acceptance: pinned artifacts and independent CPU oracle, differential and negative tests, actual-device qualification where required, declared substrate tier, reproducible evidence and matched benchmarks; unsupported/NOT_RUN is not PASS. Documentation only; no hardware access, procurement or deployment initiated.
+
+## Accelerator execution qualification (2026-12-06)
+
+Status: BACKLOG / NOT_RUN. Review qualified device capabilities at existing communication boundary; versioned capability profiles, bounded transfer semantics, explicit failure on unsupported device path and reproducible synthetic fixtures.
+
+Acceptance: merge overlap with existing contracts; independent reference, negative controls, distinct offline/emulated/physical results, pinned configuration and reproducible output. Fail closed on unsupported capabilities or unsafe conditions. Pure MIND where supported, explicit platform/compiler blockers. No implementation, hardware access, spend or deployment authorized by this entry.

@@ -2020,3 +2020,11 @@ Acceptance: independent synthetic oracle, duplicate/reordered messages, worker l
 Status: BACKLOG / NOT_RUN. Merge into existing owners; no parallel scheduler, policy or evidence authority. Propagate authenticated quarantine/revocation and freshness; deny stale discovery and reconnect grants.
 
 Acceptance: pinned independent fixtures, actual enforcement versus declared configuration, revocation during partition, stale fallback, duplicate commit, tenant isolation, bounded recovery and supervisor outage. Pure MIND where supported; existing owner and compiler gates prevail. No implementation, deployment or spend authorized.
+
+## CCTG — Computational Complexity and Tensor Geometry (research review, 2026-12-08)
+
+Status: BACKLOG / NOT_RUN. Existing acceptance, priority and stop gates prevail.
+
+- [ ] Evaluate portable evidence for declared versus executed numerical profiles when verifying matrix/tensor work; bind reference, mode and resource limits and reject unverifiable claims without introducing a new trust model.
+- [ ] Review the [9/4 upper bound](https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026), [claimed matching lower bound](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) and [tensor spectrum geometry](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026). Pin source revisions; independently check relevant claims.
+- [ ] Gate adoption on correctness, declared arithmetic model, resource costs, numerical stability where applicable and reproducible evidence. The claimed bound is for exact dense square formal arithmetic circuits, not wall time or all workloads. Retain baselines and reject regressions; no implementation, spend or deployment authorized by this entry.

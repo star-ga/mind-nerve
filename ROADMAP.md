@@ -1991,3 +1991,11 @@ Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider
 ## Learned routing recommendations (2026-12-03)
 
 Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline-qualified recipient, timing and fan-out proposals conditioned on task and capability. Compare broadcast, sparse and hierarchical routing at matched budgets; measure delivery, congestion, redundant work and task success. Deny unauthorized routes; preserve trust and federation ownership, deterministic fallback and route evidence. Research reference: https://arxiv.org/abs/2611.08615v2; verify rights and reproduce before claims. All new implementation, training infrastructure, tests, verification logic, tooling, adapters and shims must be Pure MIND; absent compiler primitives are explicit prerequisites. Existing authorization, independent qualification and owner gates prevail. No training, spending or deployment authorized.
+
+## Structure-aware message representations (2026-12-08)
+
+Status: Proposed research for later review; implementation and validation pending. Default off; existing acceptance gates and roadmap priorities remain unchanged.
+
+Investigate optional generator-based representation of repeated typed message structures and canonical graph descriptors. Preserve exact sender, causal metadata, payload identity, signature preimage and protocol ordering; no transparent wire change. Evaluate lossless round trips, cost, bounded resources and backward compatibility.
+
+Acceptance: bounded fixtures, independently checked correctness, deterministic canonical outputs on each actually tested supported backend, matched baselines and reported negative results; no performance or novelty claim without evidence. Review existing implementation and dependencies before assigning work.

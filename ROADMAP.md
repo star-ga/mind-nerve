@@ -1999,3 +1999,11 @@ Status: Proposed research for later review; implementation and validation pendin
 Investigate optional generator-based representation of repeated typed message structures and canonical graph descriptors. Preserve exact sender, causal metadata, payload identity, signature preimage and protocol ordering; no transparent wire change. Evaluate lossless round trips, cost, bounded resources and backward compatibility.
 
 Acceptance: bounded fixtures, independently checked correctness, deterministic canonical outputs on each actually tested supported backend, matched baselines and reported negative results; no performance or novelty claim without evidence. Review existing implementation and dependencies before assigning work.
+
+## Authorized artifact transport research (2026-12-08)
+
+Status: Proposed research for later review; default off, implementation and validation pending. Existing ownership, holds, release gates and priorities unchanged.
+
+Review existing transport before considering content-addressed manifests, bounded streams, resumable verified transfers and explicit consent/authorization. Preserve native protocol, identity, cryptography and policy; discovery is not trust. Compare transfer integrity, latency, throughput, resource limits and recovery on owned local fixtures.
+
+Acceptance: independently checked bounded fixtures; matched baseline correctness, latency, throughput, memory, recovery and failure/refusal evidence as applicable; report actual tested platforms and negative results. Review existing implementation and dependencies before assignment; no performance or readiness claim from a proposal.

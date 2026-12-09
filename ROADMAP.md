@@ -1947,3 +1947,11 @@ Owned work: first, an inventory of each signature and trust path of this package
 Acceptance: malformed signatures, swapped or missing signature legs, unknown or revoked keys, replay across contexts, stale credentials and a forced fallback are each refused by a fixture. A planted accepted downgrade fails the gate. The report gives wire bytes, verification latency and memory. No deployment and no key rotation follows from this entry.
 
 Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider revocation, and historical verification of discovery and registration receipts. Canonical identifiers and the qualified signature profile do not change. Tests: stale registration, incompatible peer, one failed signature leg, downgrade refusal. No new cryptographic implementation.
+
+## Spatial artifact discovery compatibility (2026-12-09)
+
+Status: BACKLOG / NOT_RUN. Documentation-only proposal for later independent review; default off. Existing ownership, holds, release gates and priorities prevail. Reuse qualified components before adding interfaces; no implementation authorized.
+
+Evaluate existing capability discovery and authorized artifact references for sparse spatial snapshots only if a qualified producer exists. Preserve transport, identity, ordering and protocol contracts; no new spatial wire protocol, geometry execution or device gateway. Test reference integrity and bounded transfer costs through existing interfaces.
+
+Acceptance: pin exact source, numeric profile and inputs; use independent references and positive/negative controls; compare matched correctness, work, memory, end-to-end latency and failure/refusal behavior as applicable. Report actual measured substrates and scope, not projected parity or novelty; unrun targets UNVERIFIED.

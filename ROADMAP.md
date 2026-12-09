@@ -1938,46 +1938,6 @@ Study bounded adaptive computation routing using measured queue load, uncertaint
 
 Based on recent research (verify claims, revision and artifact rights before reproduction). Status: Proposed; not started. Existing priorities and approval gates are unchanged. No implementation, training, deployment or spend is authorized.
 
-## Deferred neural integrity and adaptation (2026-11-29)
-
-Research deterministic routing integrity diagnostics on public synthetic fixtures: detect anomalous queue and route behavior at the routing layer, measure false alarms and fallback quality; preserve canonical replay and never change model parameters.
-
-Status: Proposed; not started. Documentation only; existing gates are unchanged. No implementation, training, spending or deployment is authorized.
-
-## Research integration ownership — reuse before implementation (2026-11-29)
-
-Own standalone intent preselection and routing scores. Reuse the existing deterministic routing interface, its determinism tests and the evidence replay tests. Host owns execution authorization and resource scheduling; no general orchestrator, model editor or private dependency.
-
-Requirement: reuse existing APIs and qualified contracts; no parallel subsystem. Status: Proposed; not started. Existing gates and priorities are unchanged.
-
-## Deferred study: similarity-based intent preselection (2026-11-29)
-
-Status: Proposed; not started. Documentation only. No implementation, training, spend or deployment is authorized. Existing priorities and approval gates are unchanged. Based on recent research (verify claims, revision and artifact rights before reproduction). This package stays standalone and uses public fixtures only.
-
-Owned work: standalone intent and capability preselection experiments. The caller supplies the similarity scores. This package adds no alignment library and grants no authorization. Tests: deterministic fixtures, abstention, fallback and false routing.
-
-Acceptance: pinned versions and fixtures, independent held-out controls, paired quality/cost/latency results and negative cases, no promotion without existing independent gates; record unsupported and blocked cases explicitly.
-
-## Formal verification research delta (2026-11-30)
-
-Status: Proposed; not started. Existing priorities and acceptance gates prevail.
-
-Proposed generic research: deterministic transport and replay of content-addressed verification tasks and receipts over existing interfaces. Bind job identity, dependency digests, checker version, scope and authorization; enforce idempotence, cancellation and bounded retries. Test partitions, crash recovery, tampering and stale receipts; measure overhead. Worker consensus is not proof.
-
-## Verified native computation and research quality (2026-11-30)
-
-Status: Proposed; not started. Existing priorities, rights, budget and approval gates prevail. No implementation or training is authorized by this entry.
-
-Owned work: Generic standalone capability scoring with held-out calibration, uncertainty, abstention and fallback; no private integrations.
-
-Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
-
-## Scoped deterministic candidate generation (2026-12-01)
-
-Bind content-addressed proposal batches to request/session, frozen source snapshot, ordered candidate IDs, schema, seed/profile and deadline. Reuse the existing deterministic transport. Tests cover partial, stale and duplicate batches, ordering, cancellation and exact replay. No authorization or execution.
-
-Status: Proposed; implementation and validation pending. Existing technical and release requirements remain in force. Default off.
-
 ## Post-quantum federation and provider trust migration (2026-12-03)
 
 Status: Proposed; implementation and validation pending.
@@ -1987,23 +1947,3 @@ Owned work: first, an inventory of each signature and trust path of this package
 Acceptance: malformed signatures, swapped or missing signature legs, unknown or revoked keys, replay across contexts, stale credentials and a forced fallback are each refused by a fixture. A planted accepted downgrade fails the gate. The report gives wire bytes, verification latency and memory. No deployment and no key rotation follows from this entry.
 
 Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider revocation, and historical verification of discovery and registration receipts. Canonical identifiers and the qualified signature profile do not change. Tests: stale registration, incompatible peer, one failed signature leg, downgrade refusal. No new cryptographic implementation.
-
-## Learned routing recommendations (2026-12-03)
-
-Status: BACKLOG / NOT_RUN. Extend existing route selection with bounded, offline-qualified recipient, timing and fan-out proposals conditioned on task and capability. Compare broadcast, sparse and hierarchical routing at matched budgets; measure delivery, congestion, redundant work and task success. Deny unauthorized routes; preserve trust and federation ownership, deterministic fallback and route evidence. Research reference: https://arxiv.org/abs/2611.08615v2; verify rights and reproduce before claims. All new implementation, training infrastructure, tests, verification logic, tooling, adapters and shims must be Pure MIND; absent compiler primitives are explicit prerequisites. Existing authorization, independent qualification and owner gates prevail. No training, spending or deployment authorized.
-
-## Structure-aware message representations (2026-12-08)
-
-Status: Proposed research for later review; implementation and validation pending. Default off; existing acceptance gates and roadmap priorities remain unchanged.
-
-Investigate optional generator-based representation of repeated typed message structures and canonical graph descriptors. Preserve exact sender, causal metadata, payload identity, signature preimage and protocol ordering; no transparent wire change. Evaluate lossless round trips, cost, bounded resources and backward compatibility.
-
-Acceptance: bounded fixtures, independently checked correctness, deterministic canonical outputs on each actually tested supported backend, matched baselines and reported negative results; no performance or novelty claim without evidence. Review existing implementation and dependencies before assigning work.
-
-## Authorized artifact transport research (2026-12-08)
-
-Status: Proposed research for later review; default off, implementation and validation pending. Existing ownership, holds, release gates and priorities unchanged.
-
-Review existing transport before considering content-addressed manifests, bounded streams, resumable verified transfers and explicit consent/authorization. Preserve native protocol, identity, cryptography and policy; discovery is not trust. Compare transfer integrity, latency, throughput, resource limits and recovery on owned local fixtures.
-
-Acceptance: independently checked bounded fixtures; matched baseline correctness, latency, throughput, memory, recovery and failure/refusal evidence as applicable; report actual tested platforms and negative results. Review existing implementation and dependencies before assignment; no performance or readiness claim from a proposal.

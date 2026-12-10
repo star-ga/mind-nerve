@@ -1950,7 +1950,7 @@ Key epochs (2026-12-05): authenticated profile and key-epoch migration, provider
 
 ## Spatial artifact discovery compatibility (2026-12-09)
 
-Status: BACKLOG / NOT_RUN. Documentation-only proposal for later independent review; default off. Existing ownership, holds, release gates and priorities prevail. Reuse qualified components before adding interfaces; no implementation authorized.
+Status: Proposed; implementation and validation pending. Documentation-only proposal for later independent review; default off. Existing ownership, holds, release gates and priorities prevail. Reuse qualified components before adding interfaces; no implementation authorized.
 
 Evaluate existing capability discovery and authorized artifact references for sparse spatial snapshots only if a qualified producer exists. Preserve transport, identity, ordering and protocol contracts; no new spatial wire protocol, geometry execution or device gateway. Test reference integrity and bounded transfer costs through existing interfaces.
 
@@ -1958,7 +1958,7 @@ Acceptance: pin exact source, numeric profile and inputs; use independent refere
 
 ## Governed external knowledge and freshness (2026-12-09)
 
-Status: BACKLOG / NOT_RUN; independent applicability review only, default off. Existing ownership, priorities, holds and release gates prevail. Based on recent research.
+Status: Proposed; implementation and validation pending. Independent applicability review only, default off. Existing ownership, priorities, holds and release gates prevail. Based on recent research.
 
 Review existing authorized public-data connector/transport interfaces for typed versioned payloads, explicit missing/stale/failed status and provenance references. No new gateway, direct external access or unsupported substrate claim.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-> Naming (2026-11-10): the MIND-Law extensions E1–E6 were numbered I10–I15 (E*n* is the former I(*n*+9)); the code and wire ids stay 10 to 15. 512 defines seven canonical conditions. I1–I9 are MIND-Law's implementation of them. The extensions belong to MIND-Law and are not part of 512.
+> Naming (2026-11-10): the policy-layer extensions E1–E6 were numbered I10–I15 (E*n* is the former I(*n*+9)); the code and wire ids stay 10 to 15. 512 defines seven canonical conditions. I1–I9 are the policy layer's implementation of them. The extensions belong to the policy layer and are not part of 512.
 
 Phased delivery plan. Dates are revised as the work they depend on lands or slips.
 
@@ -246,7 +246,7 @@ this constraint and the compiler's determinism doc is itself a defect.
 - Native-MIND training pipeline; reproducibility on identical
   (corpus, config, seed) tuples
 - codex, gemini, vibe shims merged
-- Per-neuron weight attestation integrated with MindLLM evidence chain
+- Per-neuron weight attestation integrated with the evidence chain for the language model
 - Latency p95 ≤ 30 ms on ARM (Apple silicon, Snapdragon)
 - **Tier-1 multilingual coverage** — twelve languages (English, Spanish,
   Mandarin Simplified, Hindi, Arabic, Portuguese, Russian, Japanese,
@@ -291,7 +291,7 @@ is a tracked decision in the Phase 2 catalog-builder workstream.
 
 ### Phase 2 accuracy & latency enhancements (SOTA-track)
 
-**Update 2026-05-14:** the autoresearch IMPLEMENT phase landed
+**Update 2026-05-14:** the IMPLEMENT phase of the automated research loop landed
 backwards-soft compile-time switches for items 1, 3, 4, and the
 group-wise INT8 / matryoshka / cosine / RMSNorm / ALiBi / sink-token
 / multi-query-pooling / prefix-conditioning research vectors —
@@ -415,7 +415,7 @@ benefit — Q16.16 remains default there.
 ### Federated trust-rating — mind-nerve's slice (design, 2026-06-03, revised)
 
 **Ownership correction (2026-06-03):** the federated trust-rating *system*
-— node federation, consent/governance, DRD-derived scoring, Ed25519
+— node federation, consent/governance, trust scores derived from the existing rating model, Ed25519
 signing, Q16.16 aggregation, evidence-chained collective evolution — is an
 **OS-level concern and lives in naestro**, next to the
 existing agent-governance module. See naestro's roadmap for the full three-leg
@@ -434,7 +434,7 @@ Boundary (three layers):
 | Concern | Home |
 |---------|------|
 | Federation transport (vclock, conflict log, propose/approve) | **mind-mem v4 (Group D)** — generic primitive |
-| Node federation + consent + governance + DRD scoring + badge tiers + Ed25519 + Q16.16 aggregation + collective-evolution gate | **naestro** |
+| Node federation + consent + governance + trust scoring based on the existing rating model + badge tiers + Ed25519 + Q16.16 aggregation + collective-evolution gate | **OS-level governance layer** |
 | Rating consumed as a routing signal (tier-preference, tie-break) | **mind-nerve** — this slice |
 | Trust-score dashboards / badge distributions / swarm-health views | observability (read/telemetry, on top) |
 
@@ -606,7 +606,7 @@ applied to a detection target instead of a routing target.
 |---|---|
 | MIND runtime | Provides the 18-backend lowering matrix mind-nerve compiles against |
 | `mind-mem` | v4.1 §7 tool-routing preselector consumes mind-nerve at the MCP layer |
-| `MindLLM` | Per-neuron weight attestation discipline applies symmetrically to mind-nerve |
+| Language model | The same per-neuron weight attestation rules apply to mind-nerve |
 | native-MIND training pipeline | v3.x deterministic fine-tuning path applies to mind-nerve training in Phase 2 |
 
 ## Calibrated Routing Confidence (sidecar)
@@ -1013,7 +1013,7 @@ have no established prior art; the self-rating trap is named here.
 
 Six layers of the ecosystem each anchor a different "what survives transformation":
 `trace_hash` (artifact, `mind`), routing lineage (decision, Naestro), provenance chain
-(belief, mind-mem), I1–I9 and E1–E6 + `spec_hash` (constraint, MIND-Law), **the governed route
+(belief, mind-mem), I1–I9 and E1–E6 + `spec_hash` (constraint, policy layer), **the governed route
 table (intent→capability, here)**, and the session evidence log (structural health,
 arch-mind). Six roots, zero cross-links — nothing can prove the conjunction *"this
 binary, produced by this decision, under these constraints, consistent with these
@@ -1027,7 +1027,7 @@ request hash, model hash, result hash, plus the 2026-07-04 additive rationale fi
 the existing attestation envelope, not new machinery.**
 
 - [ ] Canonical route-member preimage over `freeze_id` + model hash + matched-rule id.
-      No clock, no randomness, no map-iteration order — MIND-Law's evidence-preimage
+      No clock, no randomness, no map-iteration order — the policy layer's evidence-preimage
       discipline applies verbatim.
 - [ ] **Absent encoding.** A compile with no routing decision above it must still
       produce a valid anchor with this member explicitly recorded as absent — never
@@ -1046,7 +1046,7 @@ by construction. Of the six members this is among the least work, and it answers
 question a reviewer actually asks about an agentic system: *why did it reach for that
 capability.*
 
-**Firewall (E4, inherited from MIND-Law).** The anchor is an evidence artifact, never a
+**Firewall (E4, inherited from the policy layer).** The anchor is an evidence artifact, never a
 score. Route-anchor coverage confers no authority — it must not be optimized against,
 and a well-anchored route is not thereby a better route. Keep it distinct from the
 rationale field: rationale explains *why this route matched*; the anchor records *that

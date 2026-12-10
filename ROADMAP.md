@@ -1955,3 +1955,11 @@ Status: BACKLOG / NOT_RUN. Documentation-only proposal for later independent rev
 Evaluate existing capability discovery and authorized artifact references for sparse spatial snapshots only if a qualified producer exists. Preserve transport, identity, ordering and protocol contracts; no new spatial wire protocol, geometry execution or device gateway. Test reference integrity and bounded transfer costs through existing interfaces.
 
 Acceptance: pin exact source, numeric profile and inputs; use independent references and positive/negative controls; compare matched correctness, work, memory, end-to-end latency and failure/refusal behavior as applicable. Report actual measured substrates and scope, not projected parity or novelty; unrun targets UNVERIFIED.
+
+## Governed external knowledge and freshness (2026-12-09)
+
+Status: BACKLOG / NOT_RUN; independent applicability review only, default off. Existing ownership, priorities, holds and release gates prevail. Based on recent research.
+
+Review existing authorized public-data connector/transport interfaces for typed versioned payloads, explicit missing/stale/failed status and provenance references. No new gateway, direct external access or unsupported substrate claim.
+
+Acceptance: frozen rights-cleared public scientific/software or synthetic fixtures only; pin source/version and independent oracle, compare matched baseline, test stale/missing/conflicting/revised records, duplicate lineage, access denial and interruption as applicable. Record negative results, provenance, freshness correctness and full cost. No surveillance, operational intelligence or physical action. Unrun UNVERIFIED. Pure MIND for new implementation/tests where supported; missing capabilities are prerequisites. No implementation, external API use, spend, training, deployment or release change authorized.

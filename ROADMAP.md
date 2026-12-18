@@ -1956,6 +1956,14 @@ Evaluate existing capability discovery and authorized artifact references for sp
 
 Acceptance: pin exact source, numeric profile and inputs; use independent references and positive/negative controls; compare matched correctness, work, memory, end-to-end latency and failure/refusal behavior as applicable. Report actual measured substrates and scope, not projected parity or novelty; unrun targets UNVERIFIED.
 
+## Local AI workspace — offline capability filtering (2026-12-18)
+
+Status: BACKLOG / NOT_RUN. Research proposal only. No implementation, training, deployment or release change authorized. External claims remain unverified.
+
+Review eligibility filtering before intent ranking using an immutable snapshot of installed capabilities, allowed execution locations, tool permissions and backend availability. Return a candidate or abstain. Leave execution authorization to the caller.
+
+Replay identical requests with network access removed, a stale capability, a denied tool and no eligible candidate. Require no ineligible routes, repeatable ordering on qualified backends and unchanged legacy routing when the filter is disabled. Measure recall loss and routing overhead.
+
 ## Governed external knowledge and freshness (2026-12-09)
 
 Status: Proposed; implementation and validation pending. Independent applicability review only, default off. Existing ownership, priorities, holds and release gates prevail. Based on recent research.

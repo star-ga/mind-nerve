@@ -1963,3 +1963,11 @@ Status: Proposed; implementation and validation pending. Independent applicabili
 Review existing authorized public-data connector/transport interfaces for typed versioned payloads, explicit missing/stale/failed status and provenance references. No new gateway, direct external access or unsupported substrate claim.
 
 Acceptance: frozen rights-cleared public scientific/software or synthetic fixtures only; pin source/version and independent oracle, compare matched baseline, test stale/missing/conflicting/revised records, duplicate lineage, access denial and interruption as applicable. Record negative results, provenance, freshness correctness and full cost. No surveillance, operational intelligence or physical action. Unrun UNVERIFIED. Pure MIND for new implementation/tests where supported; missing capabilities are prerequisites. No implementation, external API use, spend, training, deployment or release change authorized.
+
+## Portable neural skills and cross-model reasoning transfer (2026-12-18)
+
+Status: BACKLOG / NOT_RUN. Research proposal only. No implementation, training, deployment or release change authorized. External claims remain unverified.
+
+Evaluate routing to a compatible neural skill by catalog ID. Filter on host revision, adapter compatibility and policy before ranking. Return an ID or abstain. Keep weight loading and execution outside the router.
+
+Replay a pinned catalog with matching, incompatible and revoked candidates. Require stable ordering on qualified backends, zero ineligible selections and identical legacy routes when disabled. Measure routing recall and latency separately from task accuracy.

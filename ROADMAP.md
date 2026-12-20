@@ -1963,3 +1963,11 @@ Status: Proposed; implementation and validation pending. Independent applicabili
 Review existing authorized public-data connector/transport interfaces for typed versioned payloads, explicit missing/stale/failed status and provenance references. No new gateway, direct external access or unsupported substrate claim.
 
 Acceptance: frozen rights-cleared public scientific/software or synthetic fixtures only; pin source/version and independent oracle, compare matched baseline, test stale/missing/conflicting/revised records, duplicate lineage, access denial and interruption as applicable. Record negative results, provenance, freshness correctness and full cost. No surveillance, operational intelligence or physical action. Unrun UNVERIFIED. Pure MIND for new implementation/tests where supported; missing capabilities are prerequisites. No implementation, external API use, spend, training, deployment or release change authorized.
+
+## Adaptive MIC/MAP serialization and compression qualification (2026-12-20)
+
+Status: Proposed; implementation and validation pending. Deferred qualification within existing ownership and release gates; no new protocol or priority override.
+
+Extend existing typed IPC/discovery paths with a qualification review of compact text versus supported binary or optional lossless transport framing. Preserve the current MIC text IPC and capability/identity contracts, ordering and peer compatibility; consume qualified shared codecs rather than fork formats. Assess small-message bypass, batching with bounded delay, streaming and backpressure only where measured benefit exists.
+
+Acceptance: same typed requests/results, same authentication and policy verdicts; malformed/truncated/oversized payloads, incompatible peers, cancellation, reconnect and no compression across incompatible trust scopes. Compare complete bytes, p50/p95/p99 and CPU/peak memory at matched offered load; disabled path unchanged. No implementation, deployment, publication of performance claims or release change authorized by this entry. New owned code and tests in Pure MIND where supported; name missing compiler prerequisites.

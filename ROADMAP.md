@@ -1971,3 +1971,9 @@ Status: Proposed; implementation and validation pending. Deferred qualification 
 Extend existing typed IPC/discovery paths with a qualification review of compact text versus supported binary or optional lossless transport framing. Preserve the current MIC text IPC and capability/identity contracts, ordering and peer compatibility; consume qualified shared codecs rather than fork formats. Assess small-message bypass, batching with bounded delay, streaming and backpressure only where measured benefit exists.
 
 Acceptance: same typed requests/results, same authentication and policy verdicts; malformed/truncated/oversized payloads, incompatible peers, cancellation, reconnect and no compression across incompatible trust scopes. Compare complete bytes, p50/p95/p99 and CPU/peak memory at matched offered load; disabled path unchanged. No implementation, deployment, publication of performance claims or release change authorized by this entry. New owned code and tests in Pure MIND where supported; name missing compiler prerequisites.
+
+## Positional arithmetic qualification (2026-12-21)
+
+P2 conditional review only: existing sliding-window encoder and route-scoring model remain the baseline. If a frozen classifier task exposes a positional distinction gap, compare a bounded position-aware encoding with unchanged baseline at matched compute and fixed numeric profile; directional/ordering adversarial examples, short-input regression, classification accuracy, p95/p99 latency and deterministic route behavior. No new dependency, decoder, default model change, or protected export/ABI change on this evidence alone.
+
+Status: BACKLOG / NOT_RUN. Review-only planning; preserve existing ownership, compiler-first prerequisites, independent evaluation, budget, claims and release gates. No implementation, training, paid compute, deployment, proof promotion or new guarantee authorized.

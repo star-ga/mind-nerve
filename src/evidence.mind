@@ -315,20 +315,28 @@ pub fn evidence_chain_curr(bytes_addr: i64, out_addr: i64) -> i64 {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// verify_chain (sequence)
+// verify_chain (sequence, anchored)
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // Walk `count` serialized envelopes packed contiguously at `envs_addr`
 // (count * 212 bytes), asserting every envelope[i+1].chain_prev equals
 // SHA-256(envelope[i]). The first envelope MUST have chain_prev = zeros32.
-// Returns EV_OK or the first verification error encountered.
+//
+// Linkage alone proves only that the walked envelopes form a prefix of
+// some chain: a chain with its tail cut off links cleanly. The walk is
+// therefore anchored to what the producer recorded (the session ChainLog):
+// `expected_count` envelopes were emitted and the last one's chain_curr is
+// the 32 bytes at `expected_tail_addr` (zeros32 for a log with zero
+// appends). A count or tail mismatch is EV_ERR_CHAIN_BROKEN (the closed
+// error set is kept: a cut tail is a chain broken against its anchor).
+//
+// Order: a per-envelope error is returned first, unchanged; then the count
+// is compared, then the tail. A negative count is refused.
 
-pub fn evidence_verify_chain(envs_addr: i64, count: i64) -> i64 {
-    if count == 0 { return EV_OK; }
-    let expected: i64 = __mind_alloc(32);
+fn ev_walk_chain(envs_addr: i64, count: i64, link: i64) -> i64 {
     let mut i: i64 = 0;
     while i < 32 {
-        __mind_store_i8(expected + i, 0);
+        __mind_store_i8(link + i, 0);
         i = i + 1;
     }
     let mut rc: i64 = EV_OK;
@@ -339,7 +347,7 @@ pub fn evidence_verify_chain(envs_addr: i64, count: i64) -> i64 {
             cont = 0;
         } else {
             let step: i64 = evidence_verify(envs_addr + i * ATTESTATION_V2_SIZE,
-                                            ATTESTATION_V2_SIZE, expected, expected);
+                                            ATTESTATION_V2_SIZE, link, link);
             if step != EV_OK {
                 rc = step;
                 cont = 0;
@@ -348,6 +356,30 @@ pub fn evidence_verify_chain(envs_addr: i64, count: i64) -> i64 {
             }
         }
     }
-    __mind_free(expected);
+    rc
+}
+
+pub fn evidence_verify_chain(envs_addr: i64, count: i64,
+                             expected_tail_addr: i64, expected_count: i64) -> i64 {
+    if count < 0 { return EV_ERR_CHAIN_BROKEN; }
+    let link: i64 = __mind_alloc(32);
+    let mut rc: i64 = ev_walk_chain(envs_addr, count, link);
+    if rc == EV_OK {
+        if count != expected_count {
+            rc = EV_ERR_CHAIN_BROKEN;
+        }
+    }
+    if rc == EV_OK {
+        let mut j: i64 = 0;
+        while j < 32 {
+            if __mind_load_i8(link + j) != __mind_load_i8(expected_tail_addr + j) {
+                rc = EV_ERR_CHAIN_BROKEN;
+                j = 32;
+            } else {
+                j = j + 1;
+            }
+        }
+    }
+    __mind_free(link);
     rc
 }

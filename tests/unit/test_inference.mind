@@ -436,3 +436,37 @@ fn test_infer_empty_bytes_maps_to_invalid_k() {
     __mind_free(rsqrt_h);
     __mind_free(exp_h);
 }
+
+#[test]
+fn test_verify_chain_log_refuses_cut_tail() {
+    // Row 275: three real preselect calls append to one session ChainLog.
+    // The full chain verifies against the log; the same chain with its last
+    // envelope cut off links cleanly but is refused against the log.
+    let exp_h: i64 = exp_q16_init();
+    let rsqrt_h: i64 = rsqrt_q16_init();
+    let cat: i64 = in_catalog();
+    let mh: i64 = __mind_alloc(32);
+    let th: i64 = __mind_alloc(32);
+    let wtab: i64 = in_weights(mh, th);
+    let t: i64 = in_tokens567();
+    let log: i64 = chain_log_new_with_id(mh);
+    let oi: i64 = __mind_alloc(64);
+    let os: i64 = __mind_alloc(16);
+    let envs: i64 = __mind_alloc(636);
+    let n_box: i64 = __mind_alloc(24);
+    let full_box: i64 = __mind_alloc(8);
+    let cut_box: i64 = __mind_alloc(8);
+
+    __mind_store_i64(n_box, infer_preselect_pre_tokenized(t, 3, cat, wtab, mh, th, 2, 1000, mh, 0, log, exp_h, rsqrt_h, oi, os, envs));
+    __mind_store_i64(n_box + 8, infer_preselect_pre_tokenized(t, 3, cat, wtab, mh, th, 2, 1001, mh, 0, log, exp_h, rsqrt_h, oi, os, envs + 212));
+    __mind_store_i64(n_box + 16, infer_preselect_pre_tokenized(t, 3, cat, wtab, mh, th, 2, 1002, mh, 0, log, exp_h, rsqrt_h, oi, os, envs + 424));
+    __mind_store_i64(full_box, evidence_verify_chain_log(envs, 3, log));
+    __mind_store_i64(cut_box, evidence_verify_chain_log(envs, 2, log));
+
+    assert __mind_load_i64(n_box) == 2, "call 1";
+    assert __mind_load_i64(n_box + 8) == 2, "call 2";
+    assert __mind_load_i64(n_box + 16) == 2, "call 3";
+    assert chain_log_count(log) == 3, "log recorded three envelopes";
+    assert __mind_load_i64(full_box) == EV_OK, "full chain verifies against its session log";
+    assert __mind_load_i64(cut_box) == EV_ERR_CHAIN_BROKEN, "cut tail is refused against the session log";
+}

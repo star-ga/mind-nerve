@@ -340,3 +340,22 @@ pub fn infer_preselect_pre_tokenized_stateless(tokens: i64, n_tokens: i64,
     chain_log_free(log);
     rc
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// evidence_verify_chain_log — verify a chain against its session log
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// The session ChainLog is the producer's record of how many envelopes were
+// emitted and what the last chain_curr is. This walks the `count` envelopes
+// at `envs_addr` and refuses (EV_ERR_CHAIN_BROKEN) unless they end exactly
+// at that record, so a chain with its tail cut off is not accepted. Lives
+// here because chain_log never parses an envelope and evidence never sees
+// a ChainLog handle; the anchor is read through chain_log's public API.
+
+pub fn evidence_verify_chain_log(envs_addr: i64, count: i64, log: i64) -> i64 {
+    let tail: i64 = __mind_alloc(32);
+    chain_prev_for_next(log, tail);
+    let rc: i64 = evidence_verify_chain(envs_addr, count, tail, chain_log_count(log));
+    __mind_free(tail);
+    rc
+}

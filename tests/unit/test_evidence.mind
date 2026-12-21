@@ -291,10 +291,11 @@ fn test_verify_chain_sequence_api_accepts_valid_chain() {
     assert r2 == EV_OK, "link 2";
     let r3: i64 = ev_mk_verify(envs + 424, cc3, 3, 48, 49, 5, 1, 1000002, ENTRY_INFERENCE, cc2, REASON_CONTINUATION);
     assert r3 == EV_OK, "link 3";
-    let rc: i64 = evidence_verify_chain(envs, 3);
-    assert rc == EV_OK, "sequence verify accepts the 3-link chain";
-    let rc0: i64 = evidence_verify_chain(envs, 0);
-    assert rc0 == EV_OK, "empty sequence is valid";
+    // Anchor = the producer's record: 3 envelopes, tail = cc3.
+    let rc: i64 = evidence_verify_chain(envs, 3, cc3, 3);
+    assert rc == EV_OK, "sequence verify accepts the 3-link chain at its anchor";
+    let rc0: i64 = evidence_verify_chain(envs, 0, z, 0);
+    assert rc0 == EV_OK, "empty sequence is valid against an empty log";
     __mind_free(cc3);
     __mind_free(cc2);
     __mind_free(cc1);
@@ -315,10 +316,109 @@ fn test_verify_chain_sequence_api_detects_tamper() {
     // Flip a byte in link 1 after the chain was built: link 2's recorded
     // chain_prev no longer matches SHA-256(link 1).
     __mind_store_i8(envs + OFFSET_RESULT_HASH, __mind_load_i8(envs + OFFSET_RESULT_HASH) ^ 1);
-    let rc: i64 = evidence_verify_chain(envs, 2);
+    let rc: i64 = evidence_verify_chain(envs, 2, cc2, 2);
     assert rc == EV_ERR_CHAIN_BROKEN, "sequence verify detects the tamper";
     __mind_free(cc2);
     __mind_free(cc1);
+    __mind_free(envs);
+    __mind_free(z);
+}
+
+// Row 275 (chain tail): linkage alone accepts any prefix. These build a
+// real 3-link chain, keep each link's chain_curr as the producer recorded
+// it at emit time, and then present a cut or lying sequence.
+fn ev_build3(envs: i64, cc1: i64, cc2: i64, cc3: i64, z: i64) -> i64 {
+    let r1: i64 = ev_mk_verify(envs, cc1, 3, 16, 17, 5, 1, 1000000, ENTRY_INFERENCE, z, REASON_CONTINUATION);
+    if r1 != EV_OK { return 1; }
+    let r2: i64 = ev_mk_verify(envs + 212, cc2, 3, 32, 33, 5, 1, 1000001, ENTRY_INFERENCE, cc1, REASON_CONTINUATION);
+    if r2 != EV_OK { return 2; }
+    let r3: i64 = ev_mk_verify(envs + 424, cc3, 3, 48, 49, 5, 1, 1000002, ENTRY_INFERENCE, cc2, REASON_CONTINUATION);
+    if r3 != EV_OK { return 3; }
+    0
+}
+
+#[test]
+fn test_verify_chain_refuses_truncated_tail() {
+    let z: i64 = ev_zeros32();
+    let envs: i64 = __mind_alloc(636);
+    let cc1: i64 = __mind_alloc(32);
+    let cc2: i64 = __mind_alloc(32);
+    let cc3: i64 = __mind_alloc(32);
+    let b: i64 = ev_build3(envs, cc1, cc2, cc3, z);
+    assert b == 0, "fixture chain builds";
+    // The log says 3 envelopes ending at cc3; only the first 2 are shown.
+    let rc: i64 = evidence_verify_chain(envs, 2, cc3, 3);
+    assert rc == EV_ERR_CHAIN_BROKEN, "a chain with its tail cut off is refused";
+    __mind_free(cc3);
+    __mind_free(cc2);
+    __mind_free(cc1);
+    __mind_free(envs);
+    __mind_free(z);
+}
+
+#[test]
+fn test_verify_chain_refuses_count_lie() {
+    let z: i64 = ev_zeros32();
+    let envs: i64 = __mind_alloc(636);
+    let cc1: i64 = __mind_alloc(32);
+    let cc2: i64 = __mind_alloc(32);
+    let cc3: i64 = __mind_alloc(32);
+    let b: i64 = ev_build3(envs, cc1, cc2, cc3, z);
+    assert b == 0, "fixture chain builds";
+    // Tail matches the 2-link prefix, but the log recorded 3 envelopes.
+    let rc: i64 = evidence_verify_chain(envs, 2, cc2, 3);
+    assert rc == EV_ERR_CHAIN_BROKEN, "count below the recorded count is refused";
+    __mind_free(cc3);
+    __mind_free(cc2);
+    __mind_free(cc1);
+    __mind_free(envs);
+    __mind_free(z);
+}
+
+#[test]
+fn test_verify_chain_refuses_wrong_tail() {
+    let z: i64 = ev_zeros32();
+    let envs: i64 = __mind_alloc(636);
+    let cc1: i64 = __mind_alloc(32);
+    let cc2: i64 = __mind_alloc(32);
+    let cc3: i64 = __mind_alloc(32);
+    let b: i64 = ev_build3(envs, cc1, cc2, cc3, z);
+    assert b == 0, "fixture chain builds";
+    let rc: i64 = evidence_verify_chain(envs, 3, cc2, 3);
+    assert rc == EV_ERR_CHAIN_BROKEN, "a tail that is not the recorded tail is refused";
+    __mind_free(cc3);
+    __mind_free(cc2);
+    __mind_free(cc1);
+    __mind_free(envs);
+    __mind_free(z);
+}
+
+#[test]
+fn test_verify_chain_refuses_empty_against_nonempty_log() {
+    let z: i64 = ev_zeros32();
+    let envs: i64 = __mind_alloc(636);
+    let cc1: i64 = __mind_alloc(32);
+    let cc2: i64 = __mind_alloc(32);
+    let cc3: i64 = __mind_alloc(32);
+    let b: i64 = ev_build3(envs, cc1, cc2, cc3, z);
+    assert b == 0, "fixture chain builds";
+    let rc: i64 = evidence_verify_chain(envs, 0, cc3, 3);
+    assert rc == EV_ERR_CHAIN_BROKEN, "an empty sequence is refused when the log is not empty";
+    let rcz: i64 = evidence_verify_chain(envs, 0, cc3, 0);
+    assert rcz == EV_ERR_CHAIN_BROKEN, "an empty sequence needs a zeros32 tail";
+    __mind_free(cc3);
+    __mind_free(cc2);
+    __mind_free(cc1);
+    __mind_free(envs);
+    __mind_free(z);
+}
+
+#[test]
+fn test_verify_chain_refuses_negative_count() {
+    let z: i64 = ev_zeros32();
+    let envs: i64 = __mind_alloc(212);
+    let rc: i64 = evidence_verify_chain(envs, -1, z, -1);
+    assert rc == EV_ERR_CHAIN_BROKEN, "a negative count is refused";
     __mind_free(envs);
     __mind_free(z);
 }

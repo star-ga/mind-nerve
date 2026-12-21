@@ -79,7 +79,7 @@
 #      injection fixture, and the counter fallback's monotonicity.
 #  11. src/evidence.mind (wave-4 port): merged-image check (src/lib.mind +
 #      src/sha256.mind + src/evidence.mind), then + tests/unit/
-#      test_evidence.mind under `mindc test`, exactly 36 tests.
+#      test_evidence.mind under `mindc test`, exactly 41 tests.
 #  12. src/encoder_kernels.mind (wave-4 port): merged-image check (pinned
 #      luts + src/lib.mind + src/q16_16.mind + src/encoder_kernels.mind),
 #      then + tests/unit/test_encoder_kernels.mind, exactly 17 tests.
@@ -93,7 +93,7 @@
 #      then + tests/unit/test_loader.mind, exactly 13 tests.
 #  15. src/inference.mind (wave-4 port): three parts. (a) `mindc check` on
 #      the complete merged src image. (b) `mindc test` on
-#      tests/unit/test_inference.mind, exactly 9 tests (gate surfaces plus
+#      tests/unit/test_inference.mind, exactly 10 tests (gate surfaces, the
 #      the three end-to-end oracle scenarios). (c) NATIVE run-harness:
 #      tests/harness/inference_main.mind builds into a REAL ELF (with
 #      tests/harness/rt_stub.mind standing in for the extern FFI layer —
@@ -687,9 +687,9 @@ echo "   OK: src/clock.mind merged image checks clean; 5/5 ns→ms + injection +
 # Leg 11 — src/evidence.mind (wave-4 port): merged-image check + executing
 # tests. evidence imports src.lib and src.sha256, so the compile gate runs
 # on the merged src image — same discipline as legs 4/6/7/8/10. HARD FAIL
-# unless exactly 36 tests run and pass.
+# unless exactly 41 tests run and pass.
 # ---------------------------------------------------------------------------
-echo "== Leg 11: src/evidence.mind (merged check + mindc test, 36 tests)"
+echo "== Leg 11: src/evidence.mind (merged check + mindc test, 41 tests)"
 
 EV_SRC_MERGED="${WORK_DIR}/ev_src_merged.mind"
 cat "${REPO_ROOT}/src/lib.mind" \
@@ -717,15 +717,15 @@ if grep -q "running 0 tests" "${EV_TEST_LOG}"; then
     fail "mindc test discovered 0 tests for evidence (silent-green trap). Output:
 $(cat "${EV_TEST_LOG}")"
 fi
-grep -q "running 36 tests" "${EV_TEST_LOG}" || \
-    fail "expected 'running 36 tests' for evidence. Output:
+grep -q "running 41 tests" "${EV_TEST_LOG}" || \
+    fail "expected 'running 41 tests' for evidence. Output:
 $(cat "${EV_TEST_LOG}")"
-grep -q "36 passed; 0 failed" "${EV_TEST_LOG}" || \
-    fail "expected '36 passed; 0 failed' for evidence. Output:
+grep -q "41 passed; 0 failed" "${EV_TEST_LOG}" || \
+    fail "expected '41 passed; 0 failed' for evidence. Output:
 $(cat "${EV_TEST_LOG}")"
 [ "${rc}" -eq 0 ] || fail "mindc test (evidence) exited ${rc}. Output:
 $(cat "${EV_TEST_LOG}")"
-echo "   OK: src/evidence.mind merged image checks clean; 36/36 envelope layout + chain integrity + tamper tests executed and passed"
+echo "   OK: src/evidence.mind merged image checks clean; 41/41 envelope layout + chain integrity + tamper + tail-anchor tests executed and passed"
 
 # ---------------------------------------------------------------------------
 # Leg 12 — src/encoder_kernels.mind (wave-4 port): merged-image check +
@@ -882,7 +882,7 @@ echo "   OK: src/loader.mind merged image checks clean; 13/13 parser gates + UTF
 # end-to-end run-harness (see the header leg list for why the composed
 # pipeline is gated natively, not via the test interpreter).
 # ---------------------------------------------------------------------------
-echo "== Leg 15: src/inference.mind (check + 9 tests + native e2e harness)"
+echo "== Leg 15: src/inference.mind (check + 10 tests + native e2e harness)"
 
 INF_SRC_MERGED="${WORK_DIR}/inf_src_merged.mind"
 cat "${REPO_ROOT}/mind/luts/exp_q16.mind" \
@@ -921,15 +921,15 @@ if grep -q "running 0 tests" "${INF_TEST_LOG}"; then
     fail "mindc test discovered 0 tests for inference (silent-green trap). Output:
 $(cat "${INF_TEST_LOG}")"
 fi
-grep -q "running 9 tests" "${INF_TEST_LOG}" || \
-    fail "expected 'running 9 tests' for inference. Output:
+grep -q "running 10 tests" "${INF_TEST_LOG}" || \
+    fail "expected 'running 10 tests' for inference. Output:
 $(cat "${INF_TEST_LOG}")"
-grep -q "9 passed; 0 failed" "${INF_TEST_LOG}" || \
-    fail "expected '9 passed; 0 failed' for inference. Output:
+grep -q "10 passed; 0 failed" "${INF_TEST_LOG}" || \
+    fail "expected '10 passed; 0 failed' for inference. Output:
 $(cat "${INF_TEST_LOG}")"
 [ "${rc}" -eq 0 ] || fail "mindc test (inference) exited ${rc}. Output:
 $(cat "${INF_TEST_LOG}")"
-echo "   OK: src/inference.mind merged image checks clean; 9/9 gate + error-mapping + e2e oracle tests executed and passed"
+echo "   OK: src/inference.mind merged image checks clean; 10/10 gate + error-mapping + e2e oracle + session-log tail tests executed and passed"
 
 # Leg 15c — native end-to-end run-harness. Build the harness image in a
 # scratch single-file project (the pipeline references no cross-module
@@ -988,4 +988,4 @@ rc=0
 $(cat "${HARNESS_RUN_LOG}")"
 echo "   OK: native e2e harness — real ELF, exit 0 (stateful oracle + chain link, full-path bytes oracle, stateless chain-of-one)"
 
-echo "GATE PASS: mindc 0.10.2 — 19/19 kernel-tree modules natively compile + link into a real ELF (zero JIT/launcher fallback); 5/5 LUT smoke tests green; src/sha256.mind 16/16, src/q16_16.mind 86/86, src/lib.mind 12/12, src/top_k.mind 30/30, src/tokenizer.mind 18/18, src/chain_log.mind 5/5, src/runtime_ffi.mind 3/3, src/clock.mind 5/5, src/evidence.mind 36/36, src/encoder_kernels.mind 17/17, src/model.mind 8/8, src/loader.mind 13/13, src/inference.mind 9/9 + native e2e harness green"
+echo "GATE PASS: mindc 0.10.2 — 19/19 kernel-tree modules natively compile + link into a real ELF (zero JIT/launcher fallback); 5/5 LUT smoke tests green; src/sha256.mind 16/16, src/q16_16.mind 86/86, src/lib.mind 12/12, src/top_k.mind 30/30, src/tokenizer.mind 18/18, src/chain_log.mind 5/5, src/runtime_ffi.mind 3/3, src/clock.mind 5/5, src/evidence.mind 41/41, src/encoder_kernels.mind 17/17, src/model.mind 8/8, src/loader.mind 13/13, src/inference.mind 10/10 + native e2e harness green"

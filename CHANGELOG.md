@@ -4,6 +4,20 @@ All notable changes to mind-nerve. Format loosely follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Security — evidence chain tail anchor
+
+- **`evidence_verify_chain` no longer accepts a chain with its tail cut off**
+  (`src/evidence.mind`). It walked the `count` envelopes the caller passed
+  and proved only prefix linkage, so the first N-k envelopes of an N-link
+  chain verified. The signature is now
+  `evidence_verify_chain(envs, count, expected_tail, expected_count)`: after
+  the walk, the count and the final `chain_curr` must equal the producer's
+  record, else `EV_ERR_CHAIN_BROKEN` (closed error set unchanged). A
+  negative count is refused; an empty sequence verifies only against an
+  empty log. `evidence_verify_chain_log(envs, count, log)`
+  (`src/inference.mind`) reads that record from the session `ChainLog`.
+  Gate counts: evidence 36 to 41 tests, inference 9 to 10.
+
 ### Security — MNBA reserved-field gate
 
 - **`deserialize_binding_record()` now rejects a non-zero `reserved` u16**

@@ -1971,3 +1971,9 @@ Status: Proposed; implementation and validation pending. Deferred qualification 
 Extend existing typed IPC/discovery paths with a qualification review of compact text versus supported binary or optional lossless transport framing. Preserve the current MIC text IPC and capability/identity contracts, ordering and peer compatibility; consume qualified shared codecs rather than fork formats. Assess small-message bypass, batching with bounded delay, streaming and backpressure only where measured benefit exists.
 
 Acceptance: same typed requests/results, same authentication and policy verdicts; malformed/truncated/oversized payloads, incompatible peers, cancellation, reconnect and no compression across incompatible trust scopes. Compare complete bytes, p50/p95/p99 and CPU/peak memory at matched offered load; disabled path unchanged. No implementation, deployment, publication of performance claims or release change authorized by this entry. New owned code and tests in Pure MIND where supported; name missing compiler prerequisites.
+
+## Execution continuity across interruptions (2026-12-21)
+
+Status: BACKLOG / NOT_RUN. Proposed P0 research only. Existing priorities and release gates remain unchanged.
+
+Evaluate routing after session recovery using caller-supplied eligibility and capability snapshots. Invalidate cached candidates on policy or capability changes. Re-score eligible candidates with deterministic tie breaking and abstain on missing or expired eligibility. Test a prior winner removed mid-session and an empty eligible set. Compare top-K stability, denied selections and warm latency against fresh routing. Routing recommendations carry no execution authority.

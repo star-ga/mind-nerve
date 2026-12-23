@@ -277,7 +277,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
       # Pinned to the mindc build the tree is validated against.
       # Re-pinning means: run tests/mindc_gate.sh locally against the new
       # build, then update this ref, the gate's version assertion, and

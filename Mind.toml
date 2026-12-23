@@ -43,11 +43,12 @@ mindc-min    = "0.10.2"
 mindc-max    = "0.11.0"
 spec-version = "1.0"
 
-# IR contract — mind-nerve's stdin wire protocol is the mic@2 text frame
-# (see cli/main.mind's WIRE PROTOCOL header and tests/bit_identity/README.md);
-# results are consumed by mind-runtime via `libmind::ir::load`. The IR
-# surface is stable per docs/ir-stability.md upstream.
-ir-format     = "mic@2"
+# IR contract — the module format that mindc writes for this project and that
+# the runtime reads via `libmind::ir::load`. The IR surface is stable per
+# docs/ir-stability.md upstream. The stdin protocol of mind-nerve is another
+# thing: the mic@2 text frame, see cli/main.mind's WIRE PROTOCOL header and
+# tests/bit_identity/README.md.
+ir-format     = "mic@3"
 ir-consumer   = "mind-runtime >= 0.2.4"
 
 [determinism]

@@ -97,9 +97,9 @@ pub const ENTRY_MODEL_LOAD:   i64 = 2;
 pub const ENTRY_CATALOG_LOAD: i64 = 3;
 
 // Architecture discriminants (1-based; zero is the uninitialised sentinel).
-pub const ARCH_X86_64:  i64 = 1;
-pub const ARCH_AARCH64: i64 = 2;
-pub const ARCH_CUDA:    i64 = 3;
+pub const EVIDENCE_ARCH_X86_64:  i64 = 1;
+pub const EVIDENCE_ARCH_AARCH64: i64 = 2;
+pub const EVIDENCE_ARCH_CUDA:    i64 = 3;
 
 // ChainResetReason discriminants. Metadata only — the cryptographic chain
 // is NOT forked by a reset annotation.
@@ -178,9 +178,9 @@ fn ev_entry_kind_is_valid(raw: i64) -> i64 {
 }
 
 fn ev_architecture_is_valid(raw: i64) -> i64 {
-    if raw == ARCH_X86_64 { return 1; }
-    if raw == ARCH_AARCH64 { return 1; }
-    if raw == ARCH_CUDA { return 1; }
+    if raw == EVIDENCE_ARCH_X86_64 { return 1; }
+    if raw == EVIDENCE_ARCH_AARCH64 { return 1; }
+    if raw == EVIDENCE_ARCH_CUDA { return 1; }
     0
 }
 

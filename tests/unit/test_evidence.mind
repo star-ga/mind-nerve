@@ -83,7 +83,7 @@ fn ev_mk(out: i64, cat_b: i64, req_b: i64, res_b: i64, k: i64, wv: i64,
     let c: i64 = ev_fixture(cat_b);
     let q: i64 = ev_fixture(req_b);
     let r: i64 = ev_fixture(res_b);
-    let rc: i64 = evidence_emit(m, t, c, q, r, prev, k, wv, ARCH_X86_64, ts,
+    let rc: i64 = evidence_emit(m, t, c, q, r, prev, k, wv, EVIDENCE_ARCH_X86_64, ts,
                                 ek, reason, out);
     __mind_free(r);
     __mind_free(q);

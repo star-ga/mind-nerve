@@ -154,7 +154,7 @@ spurious backup files are created and no config files are modified.
 ## Development
 
 ```bash
-npm install --legacy-peer-deps
+npm ci
 npm test          # vitest suite
 npx tsc --noEmit  # type-check clean
 ```

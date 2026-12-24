@@ -1971,3 +1971,17 @@ Status: Proposed; implementation and validation pending. Deferred qualification 
 Extend existing typed IPC/discovery paths with a qualification review of compact text versus supported binary or optional lossless transport framing. Preserve the current MIC text IPC and capability/identity contracts, ordering and peer compatibility; consume qualified shared codecs rather than fork formats. Assess small-message bypass, batching with bounded delay, streaming and backpressure only where measured benefit exists.
 
 Acceptance: same typed requests/results, same authentication and policy verdicts; malformed/truncated/oversized payloads, incompatible peers, cancellation, reconnect and no compression across incompatible trust scopes. Compare complete bytes, p50/p95/p99 and CPU/peak memory at matched offered load; disabled path unchanged. No implementation, deployment, publication of performance claims or release change authorized by this entry. New owned code and tests in Pure MIND where supported; name missing compiler prerequisites.
+
+## Route table refresh without silent loss (2026-12-24)
+
+Status: Proposed; implementation and validation pending. Based on recent research.
+
+Today a scan adds and updates rows and never removes one. The full rebuild writes both table files in place from a catalog and compares nothing with the live table. The table does not record which encoder made its rows.
+
+Owned work: the route table records the identity of its encoder, the source roots and the row count for each root, and one hash over the rows and these fields. A scan with another encoder is refused before it writes a row. A full rebuild is written beside the live table. It is refused when a recorded root gives no rows and was not removed by name. A full rebuild with another encoder needs an explicit option, which is recorded. The files switch as one generation, and a reader refuses a mixed pair. Skill files that exist only as test data get no row, and the scan prints how many it left out. No routing score changes.
+
+Acceptance:
+- A scan with another encoder, and a full rebuild with one unreadable root, are each refused, and the table files stay equal byte for byte.
+- Positive control: a refresh with the same encoder and one new skill adds exactly one row.
+- A skill that its owner deleted leaves the table at the next full rebuild without a refusal when the other files of its root are still found.
+- Mutation controls: without the encoder comparison, the scan mixes rows of two encoders and the test turns red. Without the root comparison, the full rebuild loses the rows of the unreadable root and the test turns red.

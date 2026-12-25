@@ -8,11 +8,20 @@ All notable changes to mind-nerve. Format loosely follows [Keep a Changelog](htt
 
 - **`mind-nerve stats`** rolls up the opt-in telemetry JSONL the hook
   already writes. Per route id: times ranked in the top K, times shown,
-  times read, and the score spread (count, median, quartiles). Per catalog
-  size present on a decision line: median and quartiles of `top2_ratio`.
+  times read, and the score spread (count, median, quartiles). One line
+  above that list totals decisions routed, routes shown, reads, and reads
+  with `was_projected` set. A finite `top2_ratio` is bucketed by
+  `catalog_size` when the decision records one. The hook records
+  `generation` and leaves the size out; those ratios are bucketed by
+  generation, and the line says `catalog size not recorded`. When
+  `manifest.json` beside the route table has that same `generation`, the
+  size is the table's row count. The report prints a check that the bucket
+  counts plus the rest named `no generation` equal the number of decisions
+  with a finite `top2_ratio`. A ratio of 1.0 stays in the distribution.
   Read-only — no new collection, no hook change, no score or gate change.
   `--json` is byte-stable across runs. A line that cannot be parsed is
-  counted and named. A missing or empty log exits 0. A route id absent
+  counted and named. A missing log exits 0 and names `MIND_NERVE_TELEMETRY`
+  and `--log`; the log is opt-in. An empty log exits 0. A route id absent
   from the current table is reported as `gone`.
 
 ### Security — MNBA reserved-field gate

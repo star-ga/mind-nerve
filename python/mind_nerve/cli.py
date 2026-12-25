@@ -546,6 +546,18 @@ def cmd_acquire_remove(args: argparse.Namespace) -> int:
     return 0 if out.get("removed") else 1
 
 
+def cmd_stats(args: argparse.Namespace) -> int:
+    """Aggregate existing telemetry. Read-only: no score, floor, or gate change."""
+    from .route_stats import emit_stats
+
+    return emit_stats(
+        log=args.log,
+        route_table=args.route_table,
+        runtime_dir=args.runtime_dir,
+        as_json=bool(args.json),
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="mind-nerve")
     ap.add_argument("--version", action="version", version=f"mind-nerve {__version__}")
@@ -925,6 +937,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_acq_rm.add_argument("--hub", default=None, help="Hub directory (default: as for install)")
     p_acq_rm.add_argument("--indent", action="store_true", help="Pretty-print JSON output.")
     p_acq_rm.set_defaults(func=cmd_acquire_remove)
+
+    p_stats = sub.add_parser(
+        "stats",
+        help="Aggregate existing route telemetry (read-only; does not change scores)",
+    )
+    p_stats.add_argument(
+        "--log",
+        default=None,
+        help="Telemetry JSONL written by the hook (default: $MIND_NERVE_TELEMETRY).",
+    )
+    p_stats.add_argument(
+        "--route-table",
+        default=None,
+        help="route_table.jsonl used to resolve route ids (default: the runtime dir).",
+    )
+    p_stats.add_argument(
+        "--json",
+        action="store_true",
+        help="Print one deterministic JSON document.",
+    )
+    p_stats.set_defaults(func=cmd_stats)
 
     return ap
 

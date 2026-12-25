@@ -4,6 +4,17 @@ All notable changes to mind-nerve. Format loosely follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Feat — `mind-nerve stats` (N1, N2)
+
+- **`mind-nerve stats`** rolls up the opt-in telemetry JSONL the hook
+  already writes. Per route id: times ranked in the top K, times shown,
+  times read, and the score spread (count, median, quartiles). Per catalog
+  size present on a decision line: median and quartiles of `top2_ratio`.
+  Read-only — no new collection, no hook change, no score or gate change.
+  `--json` is byte-stable across runs. A line that cannot be parsed is
+  counted and named. A missing or empty log exits 0. A route id absent
+  from the current table is reported as `gone`.
+
 ### Security — MNBA reserved-field gate
 
 - **`deserialize_binding_record()` now rejects a non-zero `reserved` u16**

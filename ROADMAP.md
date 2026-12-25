@@ -952,18 +952,21 @@ built and shipping:
   `generation` pairs each decision with the reads that followed it.
 - Both are **opt-in** (`MIND_NERVE_TELEMETRY` empty = disabled) and fail-open.
 
-Injected-vs-read is already the ground-truth signal. What is missing is
-everything downstream of it.
+Injected-vs-read is already the ground-truth signal. N1 and N2 are the
+read-only report over that signal (`mind-nerve stats`). N3 stays gated.
 
-**N1 — per-artifact aggregation over existing telemetry.** Roll the
+**N1 — per-artifact aggregation over existing telemetry.** **Status:** shipped
+(`mind-nerve stats`, read-only). Roll the
 decision/read join up per route ID: times ranked top-K, times projected, times
 actually read, score distribution. Read-only over data already emitted; no new
 collection, no new hook, no schema change. This is the cheap prerequisite and
 it is the whole of the near-term ask.
 
-**N2 — `top2_ratio` as the scale canary.** The hook already computes and logs
-the deduped runner-up/leader ratio (deliberately never gating — see
-`APPLY_RATIO_GATE`). Track its distribution **as a function of catalog size**.
+**N2 — `top2_ratio` as the scale canary.** **Status:** shipped
+(`mind-nerve stats`; reported per catalog size, never a gate). The hook already
+computes and logs the deduped runner-up/leader ratio (deliberately never
+gating — see `APPLY_RATIO_GATE`). Track its distribution **as a function of
+catalog size**.
 A drifting ratio as N grows is the early warning that precision is degrading
 under an open acquisition path, visible in production before a benchmark run
 would catch it. Note the known confound recorded at `top2_ratio`: near-duplicate

@@ -249,6 +249,20 @@ publication pending).
 | `mind-nerve-preselect` | UserPromptSubmit hook that atomically projects the skills dir |
 | `mind-nerve-install` | wires the above into each CLI's config |
 
+`mind-nerve stats` reads the opt-in telemetry JSONL (`MIND_NERVE_TELEMETRY`,
+written by `integrations/hook/mind-nerve-hook` and `mind-nerve-observe`).
+For each route id it reports times ranked in the top K, times shown, times
+read, and the score spread (count, median, quartiles). It also reports the
+median and quartiles of `top2_ratio` for each catalog size recorded in the
+log. The report is read-only: it does not collect new events and does not
+change scores or gates. `--json` prints one deterministic document. A missing
+or empty log exits 0 and says so. A route id that is no longer in
+`route_table.jsonl` is shown as `gone`.
+
+```bash
+mind-nerve stats --log ~/.mind-nerve/telemetry.jsonl --json
+```
+
 ## Acquiring skills
 
 The catalog is not fixed. `mind-nerve acquire` searches the public ecosystem

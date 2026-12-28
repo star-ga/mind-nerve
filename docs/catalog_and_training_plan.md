@@ -1,7 +1,10 @@
 # Catalog + Training Plan — Phase 1
 
+> **Status:** plan of 14 May 2026, kept as a record of the catalog and training work. It does not
+> describe the product of today: see the [README](../README.md) for what is built and
+> [ROADMAP.md](../ROADMAP.md) for what comes next.
+
 Captures the architectural decisions made during the 2026-05-14 design pass.
-Lives next to `ROADMAP.md` as the operational plan for the Phase 1 build.
 
 ## Decisions locked in this pass
 
@@ -13,10 +16,8 @@ Lives next to `ROADMAP.md` as the operational plan for the Phase 1 build.
 | **Tokenizer** | Custom BPE, 32k vocab, trained on the merged catalog + query corpus | Tool/skill names have unique vocabulary (`mcp__server__tool_name`, `RFC_NNN_NAME`, etc.) — generic BPE wastes tokens here. |
 | **Architecture (frozen)** | Encoder-only (drop-the-decoder), sliding-window self-attention (window=256, stride=192), direct scoring head over catalog | Scaffold landed 2026-05-13. Frozen per ROADMAP.md. |
 | **Quantization** | INT8 weights, Q16.16 activations, cross-arch bit-identity gate | Non-negotiable Phase 1 exit criterion. |
-| **Integration approach** | Wrapper-process daemon + filesystem overlay + MCP gateway hybrid | Multi-LLM consensus (grok-4.3 + deepseek-v4-pro + internal). Covers 20 CLIs via the installer registry. |
-| **Distribution** | One core artifact (`nerve` Python package on PyPI), thin wrappers for brew / npm / Claude Code marketplace / VS Code marketplace | Same artifact pulled by every channel. |
-| **Protection** | Open Python orchestrator + wrappers; closed `nerve-runtime.so` built via STARGA protection toolchain | Mirrors mind-mem's public/protected split. |
-| **Brand** | `nerve.md` domain (available, registry NIC.MD) | Drops the `mind-` prefix on purpose — free/open product with its own identity. |
+| **Integration approach** | Wrapper-process daemon + filesystem overlay + MCP gateway hybrid | Covers 20 CLIs via the installer registry. |
+| **Distribution** | One Python package on PyPI: `mind-nerve` | One name and one source for every client. |
 
 ## Phase 0 — Catalog mining (no GPU, fully autonomous)
 
@@ -67,7 +68,7 @@ CatalogItem {
 - Canonical store: `catalog/items.mic` (mic@2 binary format per STARGA-native interchange rule)
 - Pretty export: `catalog/items.json` (gitignored, regenerated from mic@2)
 - Per-source raw dumps: `catalog/raw/<source>/...` (gitignored)
-- Public release artifact: `catalog/nerve-catalog-vN.mic` (one immutable bundle per nerve release)
+- Public release artifact: `catalog/nerve-catalog-vN.mic` (one immutable bundle per release)
 
 ## Phase 1 — Training (after catalog ≥ 8k entries)
 
@@ -96,28 +97,16 @@ Single target: **≥92% top-5 accuracy** on held-out test set, **p95 ≤30ms** o
 - 10% validation (early stopping)
 - 10% **held-out test** (hand-curated from real traffic, never seen during training, this is the 92% target)
 
-## Phase 2 — Integration & distribution (after weights ship)
+## Phase 2 — Integration & distribution
 
-Wrapper-daemon architecture per multi-LLM consensus:
+The first design of this phase was not built in that form and is no longer listed here. mind-nerve is
+installed from PyPI:
 
-1. `nerve setup --auto` detects installed CLIs across PATH
-2. Per CLI, applies the right adapter:
-   - MCP-protocol CLIs → gateway URL injection
-   - Filesystem-scan CLIs → curated overlay at `/tmp/nerve-N/skills/`
-   - Closed CLIs → wrapper command (`nerve claude`) + env injection
-3. Daemon listens on Unix socket, serves ranking requests
-4. Protected `nerve-runtime.so` loaded once, in-memory, license-key gated
-
-### Distribution channels (same artifact behind all of them)
-
+```bash
+pip install mind-nerve
 ```
-curl nerve.md/install | sh   →  bash installer, auto-detect, all-channel fallback
-pip install nerve            →  primary
-brew install starga/tap/nerve →  macOS
-npm install -g @starga/nerve →  JS ecosystems (cursor/cline/continue/copilot)
-Claude Code marketplace      →  /plugin install @starga/nerve
-VS Code Marketplace          →  one extension covers 6+ CLIs
-```
+
+The [README](../README.md) lists the commands of the package and the clients that it connects.
 
 ## Schedule (revised, honest)
 
@@ -125,33 +114,21 @@ VS Code Marketplace          →  one extension covers 6+ CLIs
 |---|---|---|---|
 | 0a | Scraper scaffolding + catalog/schema.mind + first source (awesome-claude-skills) | 3-5 days | No |
 | 0b | All 9 sources crawled + dedup pipeline | 1-2 weeks | No |
-| 0c | Trigger-phrase generation (LLM-assisted; needs Claude/Codex quota) | 1 week | No |
+| 0c | Trigger-phrase generation (model-assisted) | 1 week | No |
 | 1a | Tokenizer training (custom 32k BPE) | 2-3 days | No |
 | 1b | First training run (PyTorch) → 75-85% top-5 | 1-2 weeks | YES |
 | 1c | Iteration (hard negatives, curriculum) → 85-92% top-5 | 1-2 weeks | YES |
 | 1d | INT8 quantization + Q16.16 export + cross-arch verify | 1 week | No |
 | 1e | Latency profile + optimization to ≤30ms p95 | 1 week | No |
-| 2 | Wrapper-daemon + per-CLI adapters + installer + protected runtime build | 2-3 weeks | No |
+| 2 | Client adapters and installer | 2-3 weeks | No |
 
 **Total: 9-13 weeks from this commit to shipped v0.1.0.**
 
 Phase 0 (catalog) is **all-autonomous, no GPU needed**, and runs in foreground/background of normal work. Phase 1b-1c are the only GPU-blocked windows.
 
-## What ships in v0.1.0
-
-- `nerve` CLI on PyPI
-- `nerve setup --auto` works for at least: claude-code, codex, gemini, vibe (the 4 STARGA-supported CLIs)
-- MCP gateway for any MCP-speaking CLI
-- BM25 fallback ranking (sub-2ms latency) — kicks in when the trained encoder is unavailable
-- Public catalog dataset (8-15k entries) at `catalog/nerve-catalog-v1.mic`
-- Open weights at HuggingFace `star-ga/nerve-base`
-- Protected runtime `nerve-runtime.so` at install-time download
-- Marketing site at `nerve.md`
-
 ## Open items NOT decided this pass
 
 - Catalog license model — every source has its own license; we may need to ship the dataset under a permissive license that respects sources, OR a hybrid where users must pull source-level metadata at install time
-- Server-side license-key infra for the protected runtime — first-run validation flow needs designing
 - Hard-negative-mining strategy in detail (BM25 / cross-encoder / cosine-distance thresholds)
 - Trigger-phrase generation prompt template (LLM costs scale with catalog size)
 - Test set curation methodology (who decides what's in the held-out 10%)

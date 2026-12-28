@@ -1,6 +1,7 @@
 {
   "name": "@mind-nerve/claude-code-hook",
   "version": "0.1.0",
+  "private": true,
   "description": "mind-nerve UserPromptSubmit hook for Claude Code — projector pattern",
   "type": "module",
   "main": "dist/preselect.js",
